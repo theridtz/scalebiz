@@ -55,17 +55,20 @@ export const agendaMarkdown = (org: string) => `# ${org || 'Our organisation'}: 
 
 ## Quarterly · Strategic Priorities (2–3 hours)
 - Re-run the capability gap audit; update the heatmap
-- Score last quarter's OKRs; capture lessons
-- Set up to three objectives with 2–4 key results each
+- Score last quarter's Critical Number and priorities; capture lessons
+- Reset the quarterly Critical Number and its red / amber / green / super-green thresholds
+- Set three to five priorities: owner, due date, what done looks like (key results optional)
 - Link initiatives from the Harada priority action bank
 
 ## Monthly · Business Performance (60–90 min)
 - Capability development cards: progress and blockers
-- Brand promise KPIs: current vs target
-- Business health scorecard: revenue, margin, cash, pipeline, retention, engagement
+- Full KPI scoreboard: business health, sales, operations, people and brand promise KPIs
+- Annual Critical Number: still on track for the year?
 
 ## Weekly · Execution and Accountability (30 min)
-- Key result updates: current values and status (On Track / At Risk / Off Track)
+- Quarterly Critical Number: this week's value and colour
+- Weekly KPIs: anything red?
+- Priority updates: status (On Track / At Risk / Off Track) and key result values
 - Commitments from last week: done / not done
 - Blockers and help needed
 - Next actions and owners
@@ -77,7 +80,9 @@ export const agendaMarkdown = (org: string) => `# ${org || 'Our organisation'}: 
 ---
 ## Review checklist
 - [ ] Blueprint exported as a JSON backup
-- [ ] Every key result has a current value and owner
+- [ ] Critical Number has thresholds, an owner and this week's value
+- [ ] Every priority has an owner, a due date and a status
+- [ ] Every KPI has a target, a current value and an owner
 - [ ] Status reflects time elapsed, not just effort
 - [ ] Each objective links to an annual goal
 - [ ] Top three capabilities have an accountable owner

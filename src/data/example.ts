@@ -4,7 +4,7 @@ export const EXAMPLE_ORG = 'Fieldwork Learning Co.';
 /** Raw example (index-based links); normalize() converts it to the id-based Blueprint. */
 export const EXAMPLE: any = {
   meta: { org: 'Fieldwork Learning Co. (fictional)', period: 'FY2027' },
-  done: { values: true, beliefs: true, purpose: true, bhag: true, caps: true, brand: true, goals: true, okrs: true },
+  done: { values: true, beliefs: true, purpose: true, bhag: true, caps: true, brand: true, goals: true, critical: true, okrs: true, kpis: true },
   values: {
     stage: 3,
     moments: [
@@ -87,25 +87,35 @@ export const EXAMPLE: any = {
   ] },
   okrs: {
     objectives: [
-      { statement: 'Build a predictable customer acquisition engine.', goal: 0, quarter: 'Q1 2027', owner: 'Head of Growth', start: '2027-01-01', end: '2027-03-31', confidence: 6,
+      { statement: 'Build a predictable customer acquisition engine.', doneDef: 'Leads, conversion and partner pipeline reported every Monday from one dashboard.', st: 'On Track', supportsCN: true, goal: 0, quarter: 'Q1 2027', owner: 'Head of Growth', start: '2027-01-01', end: '2027-03-31', confidence: 6,
         krs: [
           { s: 'Increase quarterly qualified leads from 40 to 100', b: '40', c: '72', t: '100', u: 'leads', dir: 'up', o: 'Marketing Lead', d: '2027-03-31', st: 'On Track' },
           { s: 'Increase sales conversion from 15% to 25%', b: '15', c: '19', t: '25', u: '%', dir: 'up', o: 'Head of Growth', d: '2027-03-31', st: 'At Risk' },
           { s: 'Increase active strategic partnerships from zero to five', b: '0', c: '2', t: '5', u: 'partners', dir: 'up', o: 'Head of Growth', d: '2027-03-31', st: 'On Track' }
         ] },
-      { statement: 'Make learning stick beyond the workshop day.', goal: 1, quarter: 'Q1 2027', owner: 'Head of Design', start: '2027-01-01', end: '2027-03-31', confidence: 7,
+      { statement: 'Make learning stick beyond the workshop day.', doneDef: 'Every programme ships with a 30-day application plan and follow-up pulse.', st: 'At Risk', supportsCN: false, goal: 1, quarter: 'Q1 2027', owner: 'Head of Design', start: '2027-01-01', end: '2027-03-31', confidence: 7,
         krs: [
           { s: 'Raise 30-day application rate from 64% to 72%', b: '64', c: '69', t: '72', u: '%', dir: 'up', o: 'Head of Design', d: '2027-03-31', st: 'On Track' },
           { s: 'Reduce programme design turnaround from 15 to 8 days', b: '15', c: '11', t: '8', u: 'days', dir: 'down', o: 'Design Lead', d: '2027-03-31', st: 'At Risk' }
-        ] }
+        ] },
+      { statement: 'Launch the partner pilot with two distributors.', doneDef: 'Two signed pilot agreements and the first joint programme scheduled.', st: 'On Track', supportsCN: true, goal: 0, quarter: 'Q1 2027', owner: 'CEO', start: '2027-01-01', end: '2027-03-31', confidence: 8, krs: [] }
     ],
     initiatives: [
       { ref: '0|6|1', kr: '0|2', st: 'On Track' }, { ref: '0|0|1', kr: '0|0', st: 'On Track' }, { ref: '0|1|0', kr: '0|1', st: 'Completed' }, { ref: '0|3|0', kr: '1|1', st: 'At Risk' }
     ]
   },
-  health: [
-    { name: 'Revenue', b: '1.2M', c: '1.35M', t: '1.6M', f: 'Monthly', o: 'CEO' }, { name: 'Gross margin', b: '38%', c: '41%', t: '45%', f: 'Monthly', o: 'Finance' },
-    { name: 'Cash flow', b: '3 mths', c: '4 mths', t: '6 mths runway', f: 'Monthly', o: 'Finance' }, { name: 'Sales pipeline', b: '0.4M', c: '0.7M', t: '1.0M', f: 'Weekly', o: 'Head of Growth' },
-    { name: 'Customer retention', b: '78%', c: '82%', t: '90%', f: 'Quarterly', o: 'Accounts Lead' }, { name: 'Employee engagement', b: '7.1', c: '7.4', t: '8.0 / 10', f: 'Quarterly', o: 'People Lead' }
-  ]
+  critical: {
+    annual: { name: 'Unique learners reached, rolling 12 months', unit: 'learners', dir: 'up', baseline: '18000', current: '26400', amber: '25000', green: '40000', stretch: '45000', owner: 'CEO', why: 'Reach is the first step to the one-million BHAG, and every other goal feeds it.', link: 'goal:0', period: 'FY2027' },
+    quarter: { name: 'Qualified leads this quarter', unit: 'leads', dir: 'up', baseline: '40', current: '72', amber: '70', green: '100', stretch: '120', owner: 'Head of Growth', why: 'Founder-led sales is our biggest constraint; a steady lead flow unlocks reach.', link: 'goal:0', period: 'Q1 2027' }
+  },
+  kpis: { list: [
+    { name: 'Revenue (SGD, millions)', source: 'Business Health', owner: 'CEO', f: 'Monthly', dir: 'up', target: '1.6', current: '1.35', unit: 'SGD M', ovr: '' },
+    { name: 'Gross margin', source: 'Business Health', owner: 'Finance', f: 'Monthly', dir: 'up', target: '45', current: '41', unit: '%', ovr: '' },
+    { name: 'Cash runway', source: 'Business Health', owner: 'Finance', f: 'Monthly', dir: 'up', target: '6', current: '4', unit: 'months', ovr: '' },
+    { name: 'Sales pipeline (SGD, millions)', source: 'Sales & Marketing', owner: 'Head of Growth', f: 'Weekly', dir: 'up', target: '1.0', current: '0.94', unit: 'SGD M', ovr: '' },
+    { name: 'Proposals sent', source: 'Sales & Marketing', owner: 'Head of Growth', f: 'Weekly', dir: 'up', target: '8', current: '8', unit: 'per week', ovr: '' },
+    { name: 'Customer retention', source: 'Business Health', owner: 'Accounts Lead', f: 'Quarterly', dir: 'up', target: '90', current: '82', unit: '%', ovr: '' },
+    { name: 'Employee engagement', source: 'People', owner: 'People Lead', f: 'Quarterly', dir: 'up', target: '8.0', current: '7.4', unit: '/10', ovr: '' },
+    { name: 'Programme design turnaround', source: 'Operations', owner: 'Design Lead', f: 'Weekly', dir: 'down', target: '8', current: '11', unit: 'days', ovr: '' }
+  ] }
 };

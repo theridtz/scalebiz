@@ -1,8 +1,8 @@
 # Business Building OS
 
-**Eight Building Blocks. One Aligned Business.**
+**Ten Building Blocks. One Aligned Business.**
 
-An interactive business playbook and strategic planning dashboard: Core Values, Beliefs, Purpose, BHAG, Capabilities, Brand Promise, Goals (Harada Method) and OKRs, assembled into a one-page Business Blueprint.
+An interactive business playbook and strategic planning dashboard: Core Values, Beliefs, Purpose, BHAG, Capabilities, Brand Promise, Annual Goals (Harada Method), Critical Number, Quarterly Priorities and KPIs, assembled into a one-page Business Blueprint with a live scoreboard.
 
 React 19 + TypeScript (strict) + Vite. No runtime dependencies beyond React, no external APIs.
 
@@ -43,9 +43,9 @@ src/
                               DeliverablePreview, FacilitatorNotes
     worksheets/identity.tsx   ValuesWorksheet + ValueCard, BeliefsWorksheet + BeliefCard, PurposeBuilder
     worksheets/advantage.tsx  BhagWorksheet + AmbitionTimeline, CapabilitiesWorksheet, BrandWorksheet
-    worksheets/execution.tsx  GoalsWorksheet + HaradaGrid + GoalActionPanel, OKRWorksheet + OKRCard + KeyResultTracker
-    deliverables.tsx          CapabilityHeatmap, CapabilityRadarChart, BrandPromiseCard, the 8 deliverables
-    BusinessBlueprint.tsx     BusinessBlueprint + HealthScorecard
+    worksheets/execution.tsx  GoalsWorksheet + HaradaGrid + GoalActionPanel, CriticalNumberWorksheet, OKRWorksheet (Quarterly Priorities) + KeyResultTracker, KPIWorksheet
+    deliverables.tsx          CapabilityHeatmap, CapabilityRadarChart, BrandPromiseCard, CriticalNumberGauge, KPIScoreboard, the 10 deliverables
+    BusinessBlueprint.tsx     BusinessBlueprint (KPIs absorb the old Business Health Scorecard)
     chrome.tsx                Nav, ProgressTracker, PresentBar, Toast, ConfirmDialog, shared actions
     sections.tsx              Hero, DashboardSection, LayersExplainer, BlocksSection, ReviewRhythm, ExportControls
   styles/style.css            design tokens, layout, motion, print (A4 worksheets, A3 blueprint)

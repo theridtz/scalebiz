@@ -9,7 +9,7 @@ export const LAYERS: LayerMeta[] = [
   { id: 'advantage', n: '03', name: 'Advantage', q: 'How we win', color: '#23695E', anchor: 'advantage',
     desc: 'What we must become exceptionally good at, and what customers can count on us for, every time.' },
   { id: 'execution', n: '04', name: 'Execution', q: 'How we make it happen', color: '#A36132', anchor: 'execution',
-    desc: 'Ambition reverse-engineered into annual goals, daily actions and 90-day measurable outcomes.' }
+    desc: 'Ambition cascaded from the year to the week: annual goals, one critical number, quarterly priorities and the KPIs you watch every week.' }
 ];
 
 export const BLOCKS: BlockMeta[] = [
@@ -37,14 +37,22 @@ export const BLOCKS: BlockMeta[] = [
     one: 'What customers can consistently expect from us.', pos: 'What customers can consistently count on us for.',
     q: 'Why should customers choose us, trust us and return to us?', deliverable: 'Brand Promise Scorecard',
     hover: 'Write promises you can deliver and measure, not slogans.' },
-  { id: 'goals', anchor: 'goals', n: '07', layer: 'execution', title: 'Goals', short: 'Goals · Harada', sub: 'Harada Method',
+  { id: 'goals', anchor: 'goals', n: '07', layer: 'execution', title: 'Annual Goals', short: 'Goals · Harada', sub: 'Harada Method',
     one: 'Reverse-engineering our ambitions.', pos: 'Reverse-engineer success into actionable steps.',
     q: 'What needs to happen for us to achieve our most important goals?', deliverable: 'Annual Goal Blueprint',
     hover: 'Put each annual goal at the centre of a 9-grid and map eight drivers of success around it.' },
-  { id: 'okrs', anchor: 'okrs', n: '08', layer: 'execution', title: 'OKRs', short: 'OKRs',
-    one: 'Measuring what matters now.', pos: 'Turn strategic ambition into measurable execution.',
-    q: 'What must move in the next 90 days?', deliverable: 'Quarterly OKR Scoreboard',
-    hover: 'Choose up to three objectives a quarter and track the key results that prove progress.' }
+  { id: 'critical', anchor: 'critical-number', n: '08', layer: 'execution', title: 'Critical Number', short: 'Critical No.',
+    one: 'The one number that matters most.', pos: 'One number that tells everyone whether we are winning.',
+    q: 'If only one number moved this year, and this quarter, which should it be?', deliverable: 'Our Critical Number',
+    hover: 'Choose one number for the year and one for the quarter, with red, amber, green and super-green thresholds.' },
+  { id: 'okrs', anchor: 'quarterly-priorities', n: '09', layer: 'execution', title: 'Quarterly Priorities', short: 'Priorities',
+    one: 'What must get done in the next 90 days.', pos: 'Three to five priorities a quarter, each owned and measurable.',
+    q: 'What must get done in the next 90 days?', deliverable: 'Quarterly Priorities Scoreboard',
+    hover: 'Set three to five owned priorities a quarter and measure each one with key results (the OKR method).' },
+  { id: 'kpis', anchor: 'kpis', n: '10', layer: 'execution', title: 'KPIs', short: 'KPIs',
+    one: 'The numbers we watch every week.', pos: 'The ongoing numbers that keep the business healthy.',
+    q: 'Which numbers tell us, every week, that the business is healthy?', deliverable: 'KPI Scoreboard',
+    hover: 'Track a short list of owned KPIs with red, amber and green status, including your brand promise KPIs.' }
 ];
 export const BLOCK = Object.fromEntries(BLOCKS.map(b => [b.id, b])) as Record<BlockId, BlockMeta>;
 export const LAYER = Object.fromEntries(LAYERS.map(l => [l.id, l])) as Record<LayerId, LayerMeta>;

@@ -58,6 +58,24 @@ export function panelArt(id: string): string {
       }
       break;
     }
+    case 'critical': {
+      g += grid(.12);
+      const cx = 200, cy = 330, R = 140;
+      const arc = (a0: number, a1: number) => { const p0 = [cx + Math.cos(a0) * R, cy + Math.sin(a0) * R], p1 = [cx + Math.cos(a1) * R, cy + Math.sin(a1) * R]; return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
+      ([[Math.PI, Math.PI * 1.4, .3], [Math.PI * 1.42, Math.PI * 1.65, .5], [Math.PI * 1.67, Math.PI * 1.88, .75], [Math.PI * 1.9, Math.PI * 2, 1]] as [number, number, number][])
+        .forEach(([a0, a1, o]) => { g += `<path d="${arc(a0, a1)}" fill="none" stroke="${W}${o})" stroke-width="16" stroke-linecap="butt"/>`; });
+      for (let k = 0; k <= 20; k++) { const a = Math.PI + k * Math.PI / 20, r1 = R - 26, r2 = R - (k % 5 ? 34 : 42); g += `<line x1="${(cx + Math.cos(a) * r1).toFixed(1)}" y1="${(cy + Math.sin(a) * r1).toFixed(1)}" x2="${(cx + Math.cos(a) * r2).toFixed(1)}" y2="${(cy + Math.sin(a) * r2).toFixed(1)}" stroke="${W}.5)" stroke-width="1.2"/>`; }
+      const na = Math.PI * 1.72; g += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(na) * (R - 50)).toFixed(1)}" y2="${(cy + Math.sin(na) * (R - 50)).toFixed(1)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="#fff"/>`;
+      g += `<line x1="70" x2="330" y1="${cy + 40}" y2="${cy + 40}" stroke="${W}.35)"/><text x="200" y="${cy + 92}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="${W}.85)">1</text>`;
+      break;
+    }
+    case 'kpis': {
+      g += grid(.1);
+      const st = ['.95', '.95', '.45', '.95', '.7', '.95', '.95', '.45', '.95', '.7', '.95', '.95'];
+      st.forEach((o, i) => { const x = 90 + (i % 3) * 110, y = 110 + Math.floor(i / 3) * 70; g += `<circle cx="${x}" cy="${y}" r="13" fill="${W}${o})"/><line x1="${x + 24}" x2="${x + 70}" y1="${y}" y2="${y}" stroke="${W}.4)" stroke-width="1.4"/>`; });
+      g += `<polyline points="60,470 110,452 160,460 210,430 260,438 310,410 340,416" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
+      break;
+    }
     case 'okrs': {
       g += grid(.12);
       ([[.82, 'KR1'], [.58, 'KR2'], [.4, 'KR3']] as [number, string][]).forEach(([v, l], i) => { const y = 170 + i * 80; g += `<text x="60" y="${y - 12}" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2" fill="${W}.75)">${l}</text><rect x="60" y="${y}" width="280" height="12" rx="6" fill="${W}.16)"/><rect x="60" y="${y}" width="${280 * v}" height="12" rx="6" fill="#fff"/>`; });

@@ -148,7 +148,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   /* deep link on load */
   useEffect(() => {
-    const h = location.hash.slice(1); const b = BLOCKS.find(x => x.anchor === h);
+    const raw = location.hash.slice(1), h = raw === 'okrs' ? 'quarterly-priorities' : raw; const b = BLOCKS.find(x => x.anchor === h);
     if (b) setTimeout(() => openBlock(b.id), 300);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -1,5 +1,5 @@
-import type { BlockId, Blueprint, CapDomain, Promise_ } from '../types';
-import { allActions, barW, capGap, capPrio, capScore, countActs, findAction, fmtPct, gapHeat, has, krProgress, linkLabel, num, objProgress, purposeStatement } from '../lib/calc';
+import type { BlockId, Blueprint, CapDomain, CriticalNumber, KPI, Promise_ } from '../types';
+import { allActions, allKPIs, barW, capGap, capPrio, capScore, cnScale, cnStatus, countActs, findAction, fmtPct, gapHeat, has, kpiCounts, kpiStatus, krProgress, linkLabel, num, objProgress, purposeStatement, RAG_LABEL } from '../lib/calc';
 import { Empty, KRBadge } from './ui';
 
 /* Every deliverable renders from any dataset: the user's blueprint or the illustrative example. */
@@ -117,25 +117,78 @@ function GoalBlueprint({ d }: { d: Blueprint }) {
       <div><div className="sub-h">Priority action bank · next 90 days</div>{bank.length ? <ul className="actlist">{bank.map(li)}</ul> : <Empty t="Star actions to build your bank" />}</div>
       <div><div className="sub-h">Consolidated action list</div>{all.length ? <><ul className="actlist">{all.slice(0, 40).map(li)}</ul>{all.length > 40 && <p className="help">+{all.length - 40} more</p>}</> : <Empty t="No actions yet" />}</div></div></>;
 }
-function OKRScoreboard({ d }: { d: Blueprint }) {
+/* ---------- Critical Number ---------- */
+export const RagPill = ({ st }: { st: 'red' | 'amber' | 'green' | 'super' | null }) =>
+  <span className={`rag-pill rag-${st ?? 'none'}`}><i />{st ? RAG_LABEL[st] : 'Not set'}</span>;
+export const fmtN = (v: string) => { const n = num(v); return n == null ? v : n.toLocaleString('en-SG', { maximumFractionDigits: 2 }); };
+
+/** Horizontal gauge: red, amber, green and super-green zones from the thresholds, with a marker for today. */
+export function CriticalNumberGauge({ cn, compact }: { cn: CriticalNumber; compact?: boolean }) {
+  const sc = cnScale(cn); const st = cnStatus(cn);
+  if (!sc || num(cn.green) == null) return <div className="cn-band empty" aria-hidden="true" />;
+  const up = cn.dir !== 'down';
+  const a = sc.pos(cn.amber), g = sc.pos(cn.green)!, x = sc.pos(cn.stretch), cur = sc.pos(cn.current), base = sc.pos(cn.baseline);
+  const zones: [string, number, number][] = up
+    ? [['red', 0, a ?? g], ...(a != null ? [['amber', a, g] as [string, number, number]] : []), ['green', g, x ?? 100], ...(x != null ? [['super', x, 100] as [string, number, number]] : [])]
+    : [...(x != null ? [['super', 0, x] as [string, number, number]] : []), ['green', x ?? 0, g], ...(a != null ? [['amber', g, a] as [string, number, number]] : []), ['red', a ?? g, 100]];
+  return <div className={`cn-gauge ${compact ? 'compact' : ''}`} role="img" aria-label={`${cn.name || 'Critical number'}: ${cn.current || 'no value'}${cn.unit ? ' ' + cn.unit : ''}, target ${cn.green}, status ${st ? RAG_LABEL[st] : 'not set'}`}>
+    <div className="cn-band">{zones.map(([z, from, to]) => <span key={z} className={`z-${z}`} style={{ left: `${from}%`, width: `${Math.max(0, to - from)}%` }} />)}
+      {base != null && <b className="cn-base" style={{ left: `${base}%` }} title={`Baseline ${cn.baseline}`} />}
+      {cur != null && <b className="cn-cur" style={{ left: `${cur}%` }} />}</div>
+    {!compact && <div className="cn-ticks">{[['Amber', cn.amber, a], ['Target', cn.green, g], ['Stretch', cn.stretch, x]].filter(t => t[2] != null).map(([l, v, p]) =>
+      <span key={l as string} style={{ left: `${p}%` }}><b>{fmtN(v as string)}</b>{l as string}</span>)}</div>}
+  </div>;
+}
+export function CriticalNumberCard({ cn, label, d }: { cn: CriticalNumber; label: string; d: Blueprint }) {
+  const st = cnStatus(cn);
+  return <article className="cn-card"><div className="cn-head"><span className="mono">{label}{cn.period ? ` · ${cn.period}` : ''}</span><RagPill st={st} /></div>
+    <h4>{cn.name || 'Not set yet'}</h4>
+    <div className="cn-now"><b className="tnum">{has(cn.current) ? fmtN(cn.current) : '—'}</b><span>{cn.unit}{has(cn.green) ? ` · target ${fmtN(cn.green)}` : ''}{has(cn.baseline) ? ` · from ${fmtN(cn.baseline)}` : ''}</span></div>
+    <CriticalNumberGauge cn={cn} />
+    <dl className="cn-meta"><div><dt>Owner</dt><dd>{cn.owner || '—'}</dd></div><div><dt>Direction</dt><dd>{cn.dir === 'down' ? 'Lower is better' : 'Higher is better'}</dd></div>{cn.link && linkLabel(d, cn.link) && <div><dt>Linked to</dt><dd>{linkLabel(d, cn.link)}</dd></div>}</dl>
+    {has(cn.why) && <p className="cn-why">{cn.why}</p>}</article>;
+}
+function CriticalNumberDeliverable({ d }: { d: Blueprint }) {
+  const { annual, quarter } = d.critical;
+  if (!has(annual.name) && !has(quarter.name)) return <Empty t="Your Critical Number will appear here" s="Choose one number for the year and one for the quarter." />;
+  return <div className="cn-pair"><CriticalNumberCard cn={annual} label="This year" d={d} /><CriticalNumberCard cn={quarter} label="This quarter" d={d} /></div>;
+}
+
+/* ---------- Quarterly Priorities ---------- */
+function PrioritiesScoreboard({ d }: { d: Blueprint }) {
   const os = d.okrs.objectives.filter(o => has(o.statement));
-  if (!os.length) return <Empty t="Your Quarterly OKR Scoreboard will appear here" s="Add an objective and its key results." />;
-  return <div className="list-gap">{os.map(o => { const op = objProgress(o), g = d.goals.list.find(x => x.id === o.goal), krIds = o.krs.map(k => k.id);
-    const inits = d.okrs.initiatives.filter(it => krIds.includes(it.kr)).map(it => ({ it, act: findAction(d, it.ref) })).filter(x => x.act);
+  if (!os.length) return <Empty t="Your Quarterly Priorities Scoreboard will appear here" s="Add three to five priorities with an owner and a due date." />;
+  const done = os.filter(o => o.st === 'Completed').length;
+  return <><div className="prio-summary"><span><b className="tnum">{os.length}</b> priorities</span><span><b className="tnum">{done}</b> completed</span><span><b className="tnum">{os.filter(o => o.st === 'At Risk' || o.st === 'Off Track').length}</b> at risk or off track</span>{has(d.critical.quarter.name) && <span className="prio-cn">Quarter’s Critical Number: <b>{d.critical.quarter.name}</b></span>}</div>
+    <div className="list-gap">{os.map((o, oi) => { const op = objProgress(o), g = d.goals.list.find(x => x.id === o.goal), krIds = o.krs.map(k => k.id);
+    const inits = d.okrs.initiatives.filter(it => it.kr === 'p:' + o.id || krIds.includes(it.kr)).map(it => ({ it, act: findAction(d, it.ref) })).filter(x => x.act);
     return <article className="okr" key={o.id}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-      <div><span className="mono" style={{ color: 'var(--c)', fontSize: 10 }}>{o.quarter || 'Objective'}{g ? ' · ' + g.title : ''}</span>
+      <div style={{ flex: 1, minWidth: 260 }}><span className="mono" style={{ color: 'var(--c)', fontSize: 10 }}>Priority {oi + 1}{o.quarter ? ' · ' + o.quarter : ''}{g ? ' · ' + g.title : ''}</span>
         <h4 style={{ margin: '6px 0 4px', fontFamily: 'var(--f-display)', fontSize: 20, letterSpacing: '-.015em' }}>{o.statement}</h4>
-        <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-3)' }}>{o.owner || 'No owner'}{has(o.end) ? ' · ends ' + o.end : ''} · confidence {o.confidence}/10</p></div>
-      <div style={{ textAlign: 'right' }}><b className="tnum" style={{ fontFamily: 'var(--f-display)', fontSize: 30, letterSpacing: '-.03em' }}>{fmtPct(op)}</b><br /><span style={{ fontSize: 12, color: 'var(--ink-3)' }}>average progress</span></div></div>
+        <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-3)' }}>{o.owner || 'No owner'}{has(o.end) ? ' · due ' + o.end : ''} · confidence {o.confidence}/10</p>
+        {has(o.doneDef) && <p className="done-def"><b>Done looks like:</b> {o.doneDef}</p>}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}><KRBadge st={o.st} />{o.supportsCN && <span className="cn-chip">Moves the Critical Number</span>}
+        {op != null && <span style={{ fontSize: 12, color: 'var(--ink-3)' }}><b className="tnum" style={{ fontFamily: 'var(--f-display)', fontSize: 22, color: 'var(--ink)' }}>{fmtPct(op)}</b> key result progress</span>}</div></div>
       {o.krs.filter(k => has(k.s)).map(k => { const pr = krProgress(k); return <div className="kr" key={k.id}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}><span style={{ fontWeight: 600, fontSize: 14.5 }}>{k.s}</span><KRBadge st={k.st} /></div>
         <div className="progline"><div className="bar"><i style={{ width: `${barW(pr.p)}%`, background: (pr.p ?? 0) >= 100 ? 'var(--ok)' : 'var(--c)' }} /></div><b>{fmtPct(pr.p)}</b></div>
         <p className="tnum" style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--ink-3)' }}>{k.b || '?'} → <b style={{ color: 'var(--ink)' }}>{k.c || '?'}</b> → {k.t || '?'} {k.u}{k.dir === 'down' ? ' (decreasing)' : ''} · {k.o || 'no owner'}{has(k.d) ? ' · ' + k.d : ''}</p></div>; })}
       {inits.length > 0 && <><div className="sub-h" style={{ marginTop: 16 }}>Linked initiatives</div><ul className="actlist">{inits.map(x => <li key={x.it.id}><span className={`ck ${x.it.st === 'Completed' ? 'on' : ''}`} /><span>{x.act!.a.t} <small>· {x.act!.dr.name}</small></span><KRBadge st={x.it.st} /></li>)}</ul></>}
-    </article>; })}</div>;
+    </article>; })}</div></>;
+}
+
+/* ---------- KPIs ---------- */
+export const RagDot = ({ st }: { st: 'red' | 'amber' | 'green' | null }) => <i className={`rag-dot rag-${st ?? 'none'}`} aria-label={st ? RAG_LABEL[st] : 'No status'} role="img" />;
+export function KPIScoreboard({ d, compact }: { d: Blueprint; compact?: boolean }) {
+  const ks = allKPIs(d); const c = kpiCounts(d);
+  if (!ks.some(k => has(k.current) || has(k.target))) return <Empty t="Your KPI Scoreboard will appear here" s="Give each KPI a target and a current value." />;
+  const row = (k: KPI) => { const st = kpiStatus(k); return <tr key={k.id}><td><span className="kpi-name"><RagDot st={st} />{k.name}</span></td>{!compact && <td><span className="src-tag">{k.source}</span></td>}<td>{k.owner || '—'}</td>{!compact && <td>{k.f}</td>}
+    <td className="tnum num-cell"><b>{has(k.current) ? fmtN(k.current) : '—'}</b> <span>/ {has(k.target) ? fmtN(k.target) : '—'} {k.unit}</span></td><td className="dir-cell">{k.dir === 'down' ? '↓ lower is better' : '↑ higher is better'}</td></tr>; };
+  return <><div className="prio-summary"><span><RagDot st="green" /><b className="tnum">{c.green}</b> green</span><span><RagDot st="amber" /><b className="tnum">{c.amber}</b> amber</span><span><RagDot st="red" /><b className="tnum">{c.red}</b> red</span>{c.none > 0 && <span style={{ color: 'var(--ink-3)' }}>{c.none} without values</span>}</div>
+    <div className="tbl-wrap"><table className="tbl kpi-tbl" style={{ minWidth: compact ? 0 : 720 }}><thead><tr><th>KPI</th>{!compact && <th>Source</th>}<th>Owner</th>{!compact && <th>Frequency</th>}<th>Current / target</th><th>Direction</th></tr></thead><tbody>{ks.map(row)}</tbody></table></div></>;
 }
 
 export const DELIVERABLES: Record<BlockId, (p: { d: Blueprint }) => React.ReactElement> = {
   values: CultureCode, beliefs: BeliefManifesto, purpose: NorthStar, bhag: AmbitionMap,
-  caps: CapabilityRoadmap, brand: BrandScorecard, goals: GoalBlueprint, okrs: OKRScoreboard
+  caps: CapabilityRoadmap, brand: BrandScorecard, goals: GoalBlueprint, critical: CriticalNumberDeliverable, okrs: PrioritiesScoreboard, kpis: KPIScoreboard
 };

@@ -19,8 +19,8 @@ function Panel({ b, color, layer, open, onEnter, onFocusPanel, onActivate }: { b
     onPointerEnter={onEnter} onFocus={onFocusPanel} onClick={onActivate}
     onKeyDown={e => {
       const i = BLOCKS.indexOf(b), all = document.querySelectorAll<HTMLElement>('#acc .panel');
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % 8].focus(); }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); all[(i + 7) % 8].focus(); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length].focus(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); all[(i + all.length - 1) % all.length].focus(); }
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
     }}>
     <div className="art" dangerouslySetInnerHTML={{ __html: panelArt(b.id) }} />
@@ -56,7 +56,7 @@ export function ConceptualDashboard() {
     if (!canHover() && i !== activeI) { setActiveI(i); return; } // touch: first tap opens, second navigates
     openBlock(BLOCKS[i].id, { panel: mode === 'build' ? 'build' : undefined });
   };
-  return <div className="acc rise" id="acc" style={{ '--d': '680ms' } as React.CSSProperties} role="group" aria-label="Eight building blocks"
+  return <div className="acc rise" id="acc" style={{ '--d': '680ms' } as React.CSSProperties} role="group" aria-label="Ten building blocks"
     onPointerDown={() => { ptr.current = true; setTimeout(() => (ptr.current = false), 400); }} onPointerLeave={() => clearTimeout(hoverT.current)}
     data-instant={instant || undefined}>
     {LAYERS.map((L, li) => <FragmentLayer key={L.id} last={li === LAYERS.length - 1}>

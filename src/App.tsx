@@ -33,7 +33,7 @@ function Page() {
       <ReviewRhythm />
       <ExportControls />
     </main>
-    <footer><div className="wrap"><span>Business Building OS · A simplified adaptation of the One-Page Strategic Plan, with Harada-inspired goal planning and OKRs.</span><span>Example company data is fictional and illustrative.</span></div></footer>
+    <footer><div className="wrap"><span>Business Building OS · A simplified adaptation of the One-Page Strategic Plan, with Harada-inspired goal planning, a Critical Number, quarterly priorities and KPIs.</span><span>Example company data is fictional and illustrative.</span></div></footer>
     <PresentBar />
     <Toast />
     <ConfirmDialog />

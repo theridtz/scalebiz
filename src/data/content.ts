@@ -79,7 +79,7 @@ export const CONTENT: Record<BlockId, BlockContent> = {
     understand: `<p>A marketing slogan describes how you want to be seen. An <strong>operational brand promise</strong> describes what customers can count on, every time, and is backed by how you work.</p><p>A real brand promise is <strong>relevant</strong> to the customer, <strong>distinctive</strong> from competitors, <strong>deliverable</strong> by your capabilities and <strong>measurable</strong> with a KPI.</p>`,
     compare: [['Slogan', '“Learning reimagined.”'], ['Brand promise', '80% of participants apply their learning within 30 days.']],
     connects: 'Each promise needs a supporting Capability, and its KPI can become an Annual Goal or OKR.',
-    links: ['caps', 'goals', 'okrs'],
+    links: ['caps', 'goals', 'kpis'],
     unpack: [
       ['Core customer', 'Who exactly?', 'The customer you are built to delight.'], ['Customer needs', 'What do they need?', 'The jobs they hire you to do.'],
       ['Frustrations', 'What annoys them?', 'What they hate about the alternatives.'], ['Desired outcomes', 'What does success look like?', 'In their words, not yours.'],
@@ -91,8 +91,8 @@ export const CONTENT: Record<BlockId, BlockContent> = {
   goals: {
     understand: `<p>The <strong>Harada Method</strong>, developed by Japanese coach Takashi Harada, breaks a single goal into eight supporting areas and eight actions each, a 64-cell map often called the <strong>Open Window 64</strong>.</p><p>This app uses a simplified, Harada-inspired version: keep the eight success drivers, but start with <strong>two to four actions per driver</strong>. Teams can switch on the full 64-action mode when they are ready.</p>`,
     compare: [['Goal', 'Grow learner reach from 18,000 to 40,000.'], ['Driver', 'Strategic partnerships.'], ['Action', 'Sign two distribution partners by June.']],
-    connects: 'Goals link to the BHAG, a Capability or a Brand Promise. Shortlisted actions feed your OKR initiatives.',
-    links: ['bhag', 'caps', 'okrs'],
+    connects: 'Goals link to the BHAG, a Capability or a Brand Promise. Your Critical Number usually comes from them, and shortlisted actions feed your quarterly initiatives.',
+    links: ['bhag', 'caps', 'critical', 'okrs'],
     unpack: [
       ['Centre', 'The annual goal', 'One measurable result for this year.'],
       ['Eight drivers', 'What must go right?', 'The eight areas that together make the goal inevitable.'],
@@ -103,18 +103,44 @@ export const CONTENT: Record<BlockId, BlockContent> = {
     drivers: ['Lead generation', 'Sales conversion', 'Customer retention', 'Product development', 'Team capability', 'Operational efficiency', 'Strategic partnerships', 'Brand visibility'],
     notes: { intent: 'Make each annual goal feel achievable by mapping what must go right.', duration: '60–90 minutes per goal', how: ['Agree the goal statement, baseline and target (10 min).', 'Name eight success drivers; customise the defaults (15 min).', 'Rotate groups around drivers to add 2–4 actions each (30 min).', 'Dot-vote the 90-day shortlist (15 min).'], questions: ['If only three drivers went well, which would they be?', 'Which actions are habits rather than one-off tasks?', 'Who owns each driver?'], pitfalls: ['Drivers that overlap or repeat.', 'Actions that are vague (“improve marketing”).', 'Shortlisting everything for the next 90 days.'], expected: 'Annual Goal Blueprint: one Harada map per goal and a priority action bank.' }
   },
-  okrs: {
-    understand: `<p>OKRs turn annual goals into a focused 90-day sprint. Keep four ideas distinct:</p>`,
-    compare: [['Objective', 'What meaningful outcome do we want?'], ['Key Result', 'How will we know we achieved it?'], ['Initiative', 'What will we do to achieve it?'], ['KPI', 'What ongoing indicator do we monitor?']],
-    extra: `<p>Key results are measurable <strong>outcomes</strong>, not tasks. Actions from your Harada maps become initiatives linked to key results; they never become key results themselves.</p>`,
-    connects: 'Each objective links to an Annual Goal. Initiatives come from your Harada priority action bank.',
-    links: ['goals', 'brand'],
+  critical: {
+    understand: `<p>A <strong>Critical Number</strong> is the one measure that, if it moves, tells everyone the year or the quarter was a success. It turns a long list of goals into a single scoreboard the whole team can rally around.</p><p>Set <strong>one for the year</strong> and <strong>one for the quarter</strong>. Usually it targets your biggest constraint: the largest capability gap, the weakest brand promise KPI or the annual goal that unlocks the rest. Give it four thresholds so progress is never a matter of opinion.</p>`,
+    compare: [['Red', 'Below the minimum. Something must change now.'], ['Amber', 'Moving, but not enough to call it a win.'], ['Green', 'Target met. This is success.'], ['Super-green', 'Stretch met. Celebrate it.']],
+    connects: 'The Critical Number is chosen from your Annual Goals, Capabilities or Brand Promise KPIs. Quarterly Priorities exist to move it.',
+    links: ['goals', 'caps', 'brand', 'okrs'],
     unpack: [
-      ['Objective', 'Qualitative and inspiring', 'Up to three per quarter.'], ['Key Results', 'Two to four per objective', 'Baseline, target, unit, direction.'],
-      ['Progress', 'Calculated, not guessed', 'From baseline towards target, can exceed 100%.'], ['Status', 'Your judgement', 'On Track, At Risk, Off Track, Completed, Not Started.'],
-      ['Initiatives', 'Linked actions', 'Pulled from Harada maps, linked to a key result.']
+      ['The number', 'What exactly do we count?', 'One measure with a unit everyone understands.'],
+      ['Why this number', 'What constraint does it break?', 'The bottleneck that, once moved, moves everything else.'],
+      ['Baseline & current', 'Where are we now?', 'An honest starting point and today’s value.'],
+      ['Thresholds', 'What counts as red, amber, green and super-green?', 'Agreed before the period starts.'],
+      ['Owner', 'Who reports it?', 'One accountable person, reviewed weekly.']
     ],
-    notes: { intent: 'Agree a focused 90-day sprint with measurable outcomes and clear owners.', duration: '60 minutes', how: ['Review annual goals; choose what must move this quarter (10 min).', 'Draft up to three objectives (10 min).', 'Write 2–4 key results each with baseline and target (25 min).', 'Link initiatives from the action bank; set owners (15 min).'], questions: ['If we hit every KR, is the objective achieved?', 'Is this a result or an activity?', 'How confident are we, 1–10?'], pitfalls: ['Key results that are tasks.', 'Too many objectives.', 'Setting and forgetting; review weekly.'], expected: 'Quarterly OKR Scoreboard with progress, owners and linked initiatives.' }
+    notes: { intent: 'Agree one annual and one quarterly number that define success, with thresholds everyone accepts.', duration: '45 minutes', how: ['List candidate numbers from goals, capability gaps and brand KPIs (10 min).', 'Ask of each: if only this moved, would we be happy? Narrow to two (10 min).', 'Pick the annual number, then the quarterly number that feeds it (10 min).', 'Set red, amber, green and super-green thresholds and an owner (15 min).'], questions: ['What is the one constraint holding us back right now?', 'Can everyone in the team see how their work moves this number?', 'What would super-green make possible?'], pitfalls: ['Choosing revenue by default when something else is the real constraint.', 'Setting thresholds after the results come in.', 'Changing the number mid-quarter.'], expected: 'Critical Number card: one annual and one quarterly number with thresholds and owners.' }
+  },
+  okrs: {
+    understand: `<p>Quarterly Priorities are the <strong>three to five things that must get done in the next 90 days</strong> to move the Critical Number and the annual goals. Each one has a single owner, a due date and a clear definition of done.</p><p>Measure each priority with the <strong>OKR method</strong>: the priority is the objective, and two to four <strong>key results</strong> prove it was achieved. Keep four ideas distinct:</p>`,
+    compare: [['Priority (objective)', 'What meaningful outcome must we achieve this quarter?'], ['Key result', 'How will we know we achieved it?'], ['Initiative', 'What will we do to achieve it?'], ['KPI', 'What ongoing indicator do we monitor every week?']],
+    extra: `<p>Key results are measurable <strong>outcomes</strong>, not tasks. Actions from your Harada maps become initiatives linked to a priority or a key result; they never become key results themselves.</p>`,
+    connects: 'Each priority links to an Annual Goal and should move the quarterly Critical Number. Initiatives come from your Harada priority action bank.',
+    links: ['goals', 'critical', 'kpis'],
+    unpack: [
+      ['Priority', 'Three to five per quarter', 'Fewer is better. Each must matter on its own.'], ['Owner & due date', 'One name, one date', 'Shared ownership means no ownership.'],
+      ['Done looks like', 'How will we know it is finished?', 'Written before the quarter starts.'], ['Key results', 'Optional, two to four each', 'Baseline, target and direction; progress is calculated.'],
+      ['Status', 'Your judgement', 'On Track, At Risk, Off Track, Completed, Not Started.']
+    ],
+    notes: { intent: 'Agree a focused 90-day set of owned priorities that move the Critical Number.', duration: '60 minutes', how: ['Review annual goals and the quarterly Critical Number (10 min).', 'Brainstorm candidate priorities; cut to three to five (15 min).', 'Write an owner, due date and “done looks like” for each (15 min).', 'Add key results where a number proves success; link initiatives (20 min).'], questions: ['If we finish every priority, does the Critical Number move?', 'Is this a result or an activity?', 'How confident are we, 1–10?'], pitfalls: ['More than five priorities.', 'Priorities with two owners.', 'Setting and forgetting; review weekly.'], expected: 'Quarterly Priorities Scoreboard with owners, status, key results and linked initiatives.' }
+  },
+  kpis: {
+    understand: `<p><strong>KPIs</strong> are the ongoing numbers that keep the business healthy, whatever this quarter’s priorities are. Revenue, margin, cash, pipeline, retention and engagement belong here, alongside your brand promise KPIs.</p><p>Priorities change every quarter. KPIs stay. Keep the list short, give every KPI an owner and a frequency, and read it every week with red, amber and green status so problems surface early.</p>`,
+    compare: [['KPI', 'An ongoing health indicator we always watch.'], ['Key result', 'A temporary outcome tied to this quarter’s priority.'], ['Critical Number', 'The one number that defines success this period.']],
+    connects: 'Brand Promise KPIs appear here automatically. The KPI Scoreboard is the agenda for the weekly meeting in the review rhythm.',
+    links: ['brand', 'critical', 'okrs'],
+    unpack: [
+      ['Name & unit', 'What are we measuring?', 'Plain words, one unit.'], ['Owner', 'Who reports it?', 'One person per KPI.'],
+      ['Frequency', 'How often do we look?', 'Weekly for leading, monthly for lagging.'], ['Target & direction', 'What does good look like?', 'Higher or lower is better.'],
+      ['Status', 'Red, amber or green?', 'Suggested from the numbers; you can override it.'], ['Source', 'Where did it come from?', 'Brand promise, business health, operations or people.']
+    ],
+    notes: { intent: 'Agree a short, owned list of KPIs the leadership team reads every week.', duration: '45 minutes', how: ['List every number the team currently watches (10 min).', 'Cut to the eight to twelve that predict trouble early (10 min).', 'Assign an owner, frequency, target and direction to each (15 min).', 'Rehearse a five-minute weekly KPI read-out (10 min).'], questions: ['Which number would have warned us about our last crisis?', 'Who owns this, and who acts on red?', 'Are we watching leading or lagging indicators?'], pitfalls: ['Dozens of KPIs nobody reads.', 'KPIs with no owner.', 'Only lagging measures like revenue.'], expected: 'KPI Scoreboard: an owned list of weekly and monthly KPIs with red, amber and green status.' }
   }
 };
 

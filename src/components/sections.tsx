@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BLOCKS, LAYERS } from '../data/framework';
-import { statusOf, filled } from '../lib/calc';
+import { statusOf, filled, has, cnStatus, kpiCounts, allKPIs, RAG_LABEL } from '../lib/calc';
 import { useApp } from '../lib/store';
 import { download, agendaMarkdown, slug } from '../lib/io';
 import type { BlockId } from '../types';
@@ -8,6 +8,8 @@ import { Icon, StatusPill } from './ui';
 import { ConceptualDashboard } from './ConceptualDashboard';
 import { StrategySection } from './StrategySection';
 import { useActions } from './chrome';
+import { CriticalNumberGauge, RagDot, fmtN } from './deliverables';
+import type { CriticalNumber } from '../types';
 
 /** Adds .seen once an element scrolls into view (entrance motion). */
 function useInView<T extends HTMLElement>() {
@@ -24,7 +26,7 @@ function useInView<T extends HTMLElement>() {
 export function Hero() {
   const A = useActions();
   return <section className="hero" id="hero" aria-labelledby="heroTitle"><div className="wrap hero-grid">
-    <div><p className="eyebrow mono rise" style={{ '--d': '80ms' } as React.CSSProperties}>Eight Building Blocks. One Aligned Business.</p>
+    <div><p className="eyebrow mono rise" style={{ '--d': '80ms' } as React.CSSProperties}>Ten Building Blocks. One Aligned Business.</p>
       <h1 id="heroTitle"><span className="l"><span className="rise" style={{ '--d': '160ms' } as React.CSSProperties}>Build with purpose.</span></span>
         <span className="l"><span className="rise" style={{ '--d': '260ms' } as React.CSSProperties}>Scale with <span className="serif">intent.</span></span></span></h1></div>
     <div className="hero-side">
@@ -38,10 +40,37 @@ export function Hero() {
 
 export function DashboardSection({ current }: { current: boolean }) {
   return <section className={`dash ${current ? 'p-current' : ''}`} id="dashboard" aria-labelledby="dashTitle"><div className="wrap">
-    <div className="dash-head rise" style={{ '--d': '600ms' } as React.CSSProperties}><h2 className="mono" id="dashTitle" style={{ margin: 0 }}>Business Building Dashboard · Four layers, eight blocks</h2><span className="hint">Move across the dashboard to open each block. Click to dive in.</span></div>
+    <div className="dash-head rise" style={{ '--d': '600ms' } as React.CSSProperties}><h2 className="mono" id="dashTitle" style={{ margin: 0 }}>Business Building Dashboard · Four layers, ten blocks</h2><span className="hint">Move across the dashboard to open each block. Click to dive in.</span></div>
     <ConceptualDashboard />
+    <Scoreboard />
     <div className="dash-foot"><span>Identity anchors Direction. Direction sets the Advantage you must build. Advantage is delivered through Execution.</span><span><kbd>←</kbd> <kbd>→</kbd> to move · <kbd>Enter</kbd> to open</span></div>
   </div></section>;
+}
+
+/** Scoreboard strip under the dashboard: the numbers the Execution layer produces, read in five seconds. */
+function ScoreCN({ cn, label }: { cn: CriticalNumber; label: string }) {
+  const st = cnStatus(cn);
+  return <div className="sb-cell sb-cn"><div className="sb-top"><span className="mono">{label}</span>{st && <span className={`rag-pill rag-${st}`}><i />{RAG_LABEL[st]}</span>}</div>
+    <p className="sb-name">{cn.name}</p><p className="sb-val tnum"><b>{cn.current ? fmtN(cn.current) : '—'}</b><span> / {cn.green ? fmtN(cn.green) : '—'} {cn.unit}</span></p><CriticalNumberGauge cn={cn} compact /></div>;
+}
+export function Scoreboard() {
+  const { s, openBlock, mode } = useApp(); const go = (id: BlockId) => openBlock(id, { panel: mode === 'build' ? 'build' : undefined });
+  const { annual, quarter } = s.critical; const pr = s.okrs.objectives.filter(o => has(o.statement)); const kc = kpiCounts(s); const nk = allKPIs(s).filter(k => has(k.current)).length;
+  if (!has(annual.name) && !has(quarter.name) && !pr.length && !nk) return <div className="scoreboard sb-empty rise" style={{ '--d': '760ms' } as React.CSSProperties}>
+    <span className="mono">Scoreboard</span><p>Your Critical Number, quarterly priorities and KPI lights will show here as you build.</p>
+    <button className="btn btn-sm btn-ghost" onClick={() => go('critical')}>Set your Critical Number <Icon name="arrow" /></button></div>;
+  const cnt = (st: string) => pr.filter(o => o.st === st).length;
+  return <div className="scoreboard rise" style={{ '--d': '760ms' } as React.CSSProperties} aria-label="Scoreboard">
+    <button className="sb-cell-btn" onClick={() => go('critical')} aria-label="Open Critical Number">{has(annual.name) ? <ScoreCN cn={annual} label="Critical Number · year" /> : <div className="sb-cell"><span className="mono">Critical Number · year</span><p className="sb-none">Not set</p></div>}</button>
+    <button className="sb-cell-btn" onClick={() => go('critical')} aria-label="Open quarterly Critical Number">{has(quarter.name) ? <ScoreCN cn={quarter} label="Critical Number · quarter" /> : <div className="sb-cell"><span className="mono">Critical Number · quarter</span><p className="sb-none">Not set</p></div>}</button>
+    <button className="sb-cell-btn" onClick={() => go('okrs')} aria-label="Open Quarterly Priorities"><div className="sb-cell"><div className="sb-top"><span className="mono">Quarterly priorities</span></div>
+      <p className="sb-val tnum"><b>{pr.length}</b><span> set · {cnt('Completed')} done</span></p>
+      <div className="sb-prio">{pr.map(o => <i key={o.id} className={`p-${(o.st || 'Not Started').toLowerCase().replace(/\s/g, '')}`} title={`${o.statement} · ${o.st}`} />)}</div>
+      <p className="sb-sub">{cnt('On Track')} on track · {cnt('At Risk') + cnt('Off Track')} at risk</p></div></button>
+    <button className="sb-cell-btn" onClick={() => go('kpis')} aria-label="Open KPI Scoreboard"><div className="sb-cell"><div className="sb-top"><span className="mono">KPIs</span></div>
+      <p className="sb-val tnum"><b>{nk}</b><span> tracked</span></p>
+      <div className="sb-lights"><span><RagDot st="green" />{kc.green}</span><span><RagDot st="amber" />{kc.amber}</span><span><RagDot st="red" />{kc.red}</span></div></div></button>
+  </div>;
 }
 
 export function LayersExplainer() {
@@ -57,7 +86,7 @@ export function LayersExplainer() {
 export function BlocksSection({ current }: { current: boolean }) {
   const A = useActions(); const ref = useInView<HTMLElement>();
   return <section className={`sec blocks-intro ${current ? 'p-current' : ''}`} id="blocks" aria-labelledby="blocksTitle" ref={ref}><div className="wrap">
-    <div className="sec-head inview"><h2 id="blocksTitle">The eight<br />building blocks.</h2><p>Each block opens into five panels: Understand, Unpack and an Example in Explore Mode, plus a Build worksheet and your Deliverable in Build Mode.</p></div>
+    <div className="sec-head inview"><h2 id="blocksTitle">The ten<br />building blocks.</h2><p>Each block opens into five panels: Understand, Unpack and an Example in Explore Mode, plus a Build worksheet and your Deliverable in Build Mode.</p></div>
     <div className="toolbar"><div className="left"><button className="btn btn-sm btn-ghost" onClick={A.expandAll}><Icon name="expand" />Expand all</button><button className="btn btn-sm btn-ghost" onClick={A.collapseAll}><Icon name="collapse" />Collapse all</button></div>
       <div className="left"><button className="btn btn-sm btn-ghost" onClick={A.presentStart}><Icon name="play" />Presentation Mode</button></div></div>
     <div id="blocksList">{LAYERS.map(L => <div key={L.id}>
@@ -68,9 +97,9 @@ export function BlocksSection({ current }: { current: boolean }) {
 
 const RHYTHM: [string, string, string, string[], number][] = [
   ['Annually', 'Strategic Alignment', 'Review core values, beliefs, purpose, BHAG and annual goals.', ['--id', '--id', '--id', '--dir', '--exe'], 1],
-  ['Quarterly', 'Strategic Priorities', 'Review capability gaps and establish quarterly OKRs.', ['--adv', '--exe'], 4],
-  ['Monthly', 'Business Performance', 'Review capability development, brand promise KPIs and business health.', ['--adv', '--adv', '--ink-3'], 12],
-  ['Weekly', 'Execution & Accountability', 'Review key results, commitments, blockers and next actions.', ['--exe'], 52],
+  ['Quarterly', 'Strategic Priorities', 'Review capability gaps, reset the quarterly Critical Number and set three to five priorities.', ['--adv', '--exe', '--exe'], 4],
+  ['Monthly', 'Business Performance', 'Review capability development and the full KPI scoreboard, including brand promise KPIs.', ['--adv', '--exe'], 12],
+  ['Weekly', 'Execution & Accountability', 'Read the scoreboard: Critical Number, weekly KPIs, priority status, blockers and next actions.', ['--exe'], 52],
   ['Daily', 'Actions & Habits', 'Execute priority actions and Harada routines.', ['--exe'], 0]
 ];
 export function ReviewRhythm() {
@@ -91,7 +120,7 @@ export function ExportControls() {
   return <section className="sec" id="export" aria-labelledby="exportTitle" ref={ref}><div className="wrap">
     <div className="sec-head inview"><h2 id="exportTitle">Export &amp; next actions.</h2><p>Print any deliverable as a PDF, back up your work, or pick up where you left off on this browser.</p></div>
     <div className="exp-grid">
-      <div className="exp-card"><h3>Your nine deliverables</h3><p>Each prints on its own page. The consolidated blueprint prints as a single A3 landscape sheet.</p>
+      <div className="exp-card"><h3>Your eleven deliverables</h3><p>Each prints on its own page. The consolidated blueprint prints as a single A3 landscape sheet.</p>
         <ol className="dlist">{items.map(([id, label]) => { const st = id === 'blueprint' ? (BLOCKS.every(b => s.done[b.id]) ? 'done' : BLOCKS.some(b => filled(b.id, s)) ? 'prog' : 'none') : statusOf(id, s);
           return <li key={id}><span>{label}</span><StatusPill st={st} /><button aria-label={`Print ${label}`} onClick={() => A.print(id === 'blueprint' ? { kind: 'blueprint' } : { kind: 'block', id })}><Icon name="print" /> Print / PDF</button></li>; })}</ol>
         <div className="btn-row" style={{ marginTop: 16 }}><button className="btn btn-sm btn-ghost" onClick={() => A.print({ kind: 'worksheets' })}><Icon name="print" />Print all worksheets</button></div></div>

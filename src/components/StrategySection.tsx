@@ -11,11 +11,11 @@ import { Icon, StatusPill } from './ui';
 import { DELIVERABLES } from './deliverables';
 import { ValuesWorksheet, BeliefsWorksheet, PurposeBuilder } from './worksheets/identity';
 import { BhagWorksheet, CapabilitiesWorksheet, BrandWorksheet } from './worksheets/advantage';
-import { GoalsWorksheet, OKRWorksheet } from './worksheets/execution';
+import { GoalsWorksheet, OKRWorksheet, CriticalNumberWorksheet, KPIWorksheet } from './worksheets/execution';
 
 const WORKSHEETS: Record<BlockId, () => React.ReactElement> = {
   values: ValuesWorksheet, beliefs: BeliefsWorksheet, purpose: PurposeBuilder, bhag: BhagWorksheet,
-  caps: CapabilitiesWorksheet, brand: BrandWorksheet, goals: GoalsWorksheet, okrs: OKRWorksheet
+  caps: CapabilitiesWorksheet, brand: BrandWorksheet, goals: GoalsWorksheet, critical: CriticalNumberWorksheet, okrs: OKRWorksheet, kpis: KPIWorksheet
 };
 
 export function ExpandablePanel({ k, title, sub, open, onToggle, cls = '', children }: { k: string; title: string; sub: string; open: boolean; onToggle: () => void; cls?: string; children: ReactNode }) {

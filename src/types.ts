@@ -2,7 +2,7 @@
    multiple organisations or collaborative editing without reshaping. The same shape is
    exported/imported by both the single-file build and this React build. */
 
-export type BlockId = 'values' | 'beliefs' | 'purpose' | 'bhag' | 'caps' | 'brand' | 'goals' | 'okrs';
+export type BlockId = 'values' | 'beliefs' | 'purpose' | 'bhag' | 'caps' | 'brand' | 'goals' | 'critical' | 'okrs' | 'kpis';
 export type LayerId = 'identity' | 'direction' | 'advantage' | 'execution';
 export type Mode = 'explore' | 'build';
 export type Priority = 'High' | 'Medium' | 'Low';
@@ -21,9 +21,15 @@ export interface Action { id: string; t: string; o: string; d: string; p: Priori
 export interface Driver { id: string; name: string; actions: Action[]; habits: string; resources: string; support: string; owner: string; deadline: string; priority: Priority }
 export interface Goal { id: string; title: string; desc: string; alignment: string; link: string; baseline: string; target: string; unit: string; deadline: string; significance: string; owner: string; sel: number; drivers: Driver[] }
 export interface KeyResult { id: string; s: string; b: string; c: string; t: string; u: string; dir: Direction; o: string; d: string; st: KRStatus }
-export interface Objective { id: string; statement: string; goal: string; quarter: string; owner: string; start: string; end: string; confidence: number; krs: KeyResult[] }
+/** A quarterly priority. Key results are optional and measure it (the OKR method). */
+export interface Objective { id: string; statement: string; doneDef: string; goal: string; quarter: string; owner: string; start: string; end: string; confidence: number; st: KRStatus; supportsCN: boolean; krs: KeyResult[] }
 export interface Initiative { id: string; ref: string; kr: string; st: KRStatus }
 export interface HealthMetric { id: string; name: string; b: string; c: string; t: string; f: string; o: string }
+export type RAG = 'red' | 'amber' | 'green' | 'super';
+/** The one number that defines success for the period, with red/amber/green/super-green thresholds. */
+export interface CriticalNumber { name: string; unit: string; dir: Direction; baseline: string; current: string; amber: string; green: string; stretch: string; owner: string; why: string; link: string; period: string }
+export type KPISource = 'Business Health' | 'Capabilities' | 'Operations' | 'Sales & Marketing' | 'People' | 'Other';
+export interface KPI { id: string; name: string; source: KPISource | string; owner: string; f: string; dir: Direction; target: string; current: string; unit: string; ovr: '' | 'red' | 'amber' | 'green' }
 
 export interface Blueprint {
   v: 1;
@@ -36,8 +42,9 @@ export interface Blueprint {
   caps: { domains: CapDomain[]; top: string[]; dev: Record<string, CapDev> };
   brand: { stage: number; customer: string; needs: string; frustrations: string; outcomes: string; differentiation: string; promises: Promise_[] };
   goals: { active: number; expanded: boolean; list: Goal[] };
+  critical: { annual: CriticalNumber; quarter: CriticalNumber };
   okrs: { objectives: Objective[]; initiatives: Initiative[] };
-  health: HealthMetric[];
+  kpis: { list: KPI[] };
   ui: { bpView: 'compact' | 'expanded'; healthOpen: boolean; mode?: Mode };
 }
 

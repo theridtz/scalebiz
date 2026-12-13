@@ -37,10 +37,10 @@ export function useActions() {
 /* ---------- ProgressTracker ---------- */
 export function ProgressTracker() {
   const { s } = useApp(); const n = BLOCKS.filter(b => s.done[b.id]).length, L = 2 * Math.PI * 12;
-  return <div className="prog" role="img" aria-label={`${n} of 8 building blocks complete`}>
+  return <div className="prog" role="img" aria-label={`${n} of ${BLOCKS.length} building blocks complete`}>
     <svg className="prog-ring" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" stroke="rgba(23,43,61,.12)" />
-      <circle cx="15" cy="15" r="12" stroke="#2F7A4E" strokeLinecap="round" transform="rotate(-90 15 15)" style={{ strokeDasharray: L, strokeDashoffset: L * (1 - n / 8), transition: 'stroke-dashoffset 600ms cubic-bezier(.23,1,.32,1)' }} /></svg>
-    <span><span>{n}/8</span> <span className="lab">complete</span></span></div>;
+      <circle cx="15" cy="15" r="12" stroke="#2F7A4E" strokeLinecap="round" transform="rotate(-90 15 15)" style={{ strokeDasharray: L, strokeDashoffset: L * (1 - n / BLOCKS.length), transition: 'stroke-dashoffset 600ms cubic-bezier(.23,1,.32,1)' }} /></svg>
+    <span><span>{n}/{BLOCKS.length}</span> <span className="lab">complete</span></span></div>;
 }
 
 /* ---------- Nav ---------- */

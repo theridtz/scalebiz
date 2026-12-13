@@ -1,4 +1,4 @@
-import type { BlockId, Blueprint, CapDomain, Goal, KeyResult, Objective, Priority } from '../types';
+import type { BlockId, Blueprint, CapDomain, CriticalNumber, Goal, KPI, KeyResult, Objective, Priority, RAG } from '../types';
 
 export const has = (s: unknown): boolean => String(s ?? '').trim().length > 0;
 export const num = (v: unknown): number | null => {
@@ -50,6 +50,44 @@ export function objProgress(o: Objective): number | null {
   return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null;
 }
 
+/* Critical Number: status from thresholds (amber floor, green = target, stretch = super-green) */
+export function cnStatus(cn: CriticalNumber): RAG | null {
+  const c = num(cn.current), a = num(cn.amber), g = num(cn.green), x = num(cn.stretch);
+  if (c == null || g == null) return null;
+  const up = cn.dir !== 'down', beats = (v: number | null) => v != null && (up ? c >= v : c <= v);
+  if (beats(x)) return 'super';
+  if (beats(g)) return 'green';
+  if (a == null ? false : beats(a)) return 'amber';
+  return 'red';
+}
+export const RAG_LABEL: Record<RAG, string> = { red: 'Red', amber: 'Amber', green: 'Green', super: 'Super-green' };
+/** Scale for the gauge: baseline (or zero) to a little past the stretch target. */
+export function cnScale(cn: CriticalNumber) {
+  const vals = [cn.baseline, cn.current, cn.amber, cn.green, cn.stretch].map(num).filter((v): v is number => v != null);
+  if (!vals.length) return null;
+  let lo = Math.min(...vals), hi = Math.max(...vals); if (lo === hi) { lo -= 1; hi += 1; }
+  const pad = (hi - lo) * .08; lo = Math.max(lo > 0 && lo - pad < 0 ? 0 : lo - pad, lo - pad); hi += pad;
+  const pos = (v: string) => { const n = num(v); return n == null ? null : Math.max(0, Math.min(100, (n - lo) / (hi - lo) * 100)); };
+  return { lo, hi, pos };
+}
+
+/* KPIs: suggested status, override wins. Green at target; amber within 10%; else red. */
+export function kpiStatus(k: Pick<KPI, 'current' | 'target' | 'dir' | 'ovr'>): 'red' | 'amber' | 'green' | null {
+  if (k.ovr) return k.ovr;
+  const c = num(k.current), t = num(k.target); if (c == null || t == null) return null;
+  if (k.dir === 'down') return c <= t ? 'green' : c <= t * 1.1 ? 'amber' : 'red';
+  return c >= t ? 'green' : c >= t * .9 ? 'amber' : 'red';
+}
+/** Brand promise KPIs shown on the KPI scoreboard automatically (read-only there). */
+export const brandKPIs = (d: Blueprint): KPI[] => d.brand.promises.filter(p => has(p.kpi) || has(p.title)).map(p => ({
+  id: 'brand-' + p.id, name: p.kpi || p.title, source: 'Brand Promise', owner: '', f: 'Monthly', dir: 'up', target: p.target, current: p.current, unit: p.unit, ovr: '' }));
+export const allKPIs = (d: Blueprint) => [...brandKPIs(d), ...d.kpis.list.filter(k => has(k.name))];
+export function kpiCounts(d: Blueprint) {
+  const c = { green: 0, amber: 0, red: 0, none: 0 };
+  allKPIs(d).forEach(k => { const st = kpiStatus(k); c[st ?? 'none']++; });
+  return c;
+}
+
 /* Harada */
 export const countActs = (g: Goal) => g.drivers.flatMap(d => d.actions).filter(a => has(a.t)).length;
 export function allActions(d: Blueprint) {
@@ -63,6 +101,7 @@ export function linkLabel(d: Blueprint, link: string): string {
   if (link === 'bhag') return 'BHAG' + (has(d.bhag.statement) ? `: ${d.bhag.statement}` : '');
   if (link.startsWith('cap:')) { const c = d.caps.domains.find(x => x.id === link.slice(4)); return c ? `Capability: ${c.name}` : ''; }
   if (link.startsWith('brand:')) { const p = d.brand.promises.find(x => x.id === link.slice(6)); return p ? `Brand promise: ${p.title || 'Untitled'}` : ''; }
+  if (link.startsWith('goal:')) { const g = d.goals.list.find(x => x.id === link.slice(5)); return g ? `Annual goal: ${g.title || 'Untitled'}` : ''; }
   return '';
 }
 
@@ -76,7 +115,9 @@ export function filled(id: BlockId, d: Blueprint): boolean {
     case 'caps': return d.caps.domains.some(x => x.cur || x.des);
     case 'brand': return d.brand.promises.some(p => has(p.title)) || has(d.brand.customer);
     case 'goals': return d.goals.list.some(g => has(g.title));
+    case 'critical': return has(d.critical.annual.name) || has(d.critical.quarter.name);
     case 'okrs': return d.okrs.objectives.some(o => has(o.statement));
+    case 'kpis': return d.kpis.list.some(k => has(k.current) || has(k.target) || has(k.owner));
   }
 }
 export type Status = 'done' | 'prog' | 'none';
@@ -95,10 +136,18 @@ export function summary(id: BlockId, d: Blueprint): string {
     case 'caps': return d.caps.top.map(t => d.caps.domains.find(x => x.id === t)?.name).filter(Boolean).join(' · ') || (d.caps.domains.some(x => x.cur) ? `${d.caps.domains.filter(x => x.cur).length} domains assessed` : '');
     case 'brand': return d.brand.promises.filter(p => has(p.title)).map(p => p.title).join(' · ');
     case 'goals': return d.goals.list.filter(g => has(g.title)).map(g => g.title).join(' · ');
+    case 'critical': {
+      const fmt = (cn: CriticalNumber) => has(cn.name) ? `${cn.name}: ${cn.current || '?'} of ${cn.green || '?'}${cn.unit ? ' ' + cn.unit : ''}` : '';
+      return [fmt(d.critical.annual), fmt(d.critical.quarter)].filter(Boolean).join(' · ');
+    }
     case 'okrs': {
       const os = d.okrs.objectives.filter(o => has(o.statement)); if (!os.length) return '';
-      const ps = os.map(objProgress).filter((p): p is number => p != null);
-      return os.map(o => o.statement).join(' · ') + (ps.length ? ` · avg ${Math.round(ps.reduce((a, b) => a + b, 0) / ps.length)}% progress` : '');
+      const done = os.filter(o => o.st === 'Completed').length;
+      return `${os.length} priorit${os.length === 1 ? 'y' : 'ies'} · ${done} completed · ` + os.map(o => o.statement).join(' · ');
+    }
+    case 'kpis': {
+      const ks = allKPIs(d); if (!ks.some(k => has(k.current))) return '';
+      const c = kpiCounts(d); return `${ks.length} KPIs · ${c.green} green · ${c.amber} amber · ${c.red} red`;
     }
   }
 }
