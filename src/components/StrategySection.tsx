@@ -11,10 +11,11 @@ import { Icon, StatusPill } from './ui';
 import { DELIVERABLES } from './deliverables';
 import { ValuesWorksheet, BeliefsWorksheet, PurposeBuilder } from './worksheets/identity';
 import { BhagWorksheet, CapabilitiesWorksheet, BrandWorksheet } from './worksheets/advantage';
+import { CustomerWorksheet } from './worksheets/direction';
 import { GoalsWorksheet, OKRWorksheet, CriticalNumberWorksheet, KPIWorksheet } from './worksheets/execution';
 
 const WORKSHEETS: Record<BlockId, () => React.ReactElement> = {
-  values: ValuesWorksheet, beliefs: BeliefsWorksheet, purpose: PurposeBuilder, bhag: BhagWorksheet,
+  values: ValuesWorksheet, beliefs: BeliefsWorksheet, purpose: PurposeBuilder, bhag: BhagWorksheet, customer: CustomerWorksheet,
   caps: CapabilitiesWorksheet, brand: BrandWorksheet, goals: GoalsWorksheet, critical: CriticalNumberWorksheet, okrs: OKRWorksheet, kpis: KPIWorksheet
 };
 

@@ -5,6 +5,7 @@ import { allKPIs, barW, cnStatus, countActs, fmtDate, fmtPct, has, kpiCounts, kp
 import { useApp } from '../lib/store';
 import { inViewer } from '../lib/io';
 import { Field, Icon, KRBadge } from './ui';
+import { REISS } from '../data/framework';
 import { CapabilityHeatmap, CriticalNumberGauge, RagDot, RagPill, fmtN } from './deliverables';
 
 function Col({ L, children }: { L: LayerMeta; children: ReactNode }) {
@@ -46,6 +47,9 @@ export function BusinessBlueprint() {
           <Item id="bhag" label="BHAG">{has(d.bhag.statement) ? <><p style={{ fontFamily: 'var(--f-display)', fontWeight: 600, fontSize: 18, letterSpacing: '-.01em' }}>{d.bhag.statement}</p>
             <p style={{ marginTop: 8, fontSize: 13, color: 'var(--ink-3)' }}>{d.bhag.metric}{has(d.bhag.year) ? ` · target year ${d.bhag.year}` : ''}</p></> : <None t="No BHAG yet" />}</Item>
           <Item id="bhag" label="Milestones">{ms.length ? <ul>{ms.map(m => <li key={m.label}><b>{m.year}</b> · {m.value}<span className="bp-detail" style={{ color: 'var(--ink-3)' }}>{m.note}</span></li>)}</ul> : <None t="No milestones yet" />}</Item>
+          <Item id="customer" label="Core customer">{has(d.customer.name) || has(d.customer.role) ? <><p style={{ fontWeight: 600 }}>{d.customer.name}{has(d.customer.role) ? <span style={{ fontWeight: 400, color: 'var(--ink-3)' }}> · {d.customer.role}</span> : null}</p>
+            {Object.values(d.customer.motivations).includes('high') && <div className="val-pills" style={{ marginTop: 6 }}>{REISS.filter(r => d.customer.motivations[r.id] === 'high').map(r => <span key={r.id}>{r.name}</span>)}</div>}
+            {has(d.customer.quote) && <p className="bp-detail" style={{ marginTop: 6, fontSize: 13, color: 'var(--ink-3)', fontStyle: 'italic' }}>“{d.customer.quote}”</p>}</> : <None t="No core customer yet" />}</Item>
         </Col>
         <Col L={LAYER.advantage}>
           <Item id="caps" label="Capability priorities">{tops.length ? <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13.5 }}>{tops.map(x => <li key={x.id}><b>{x.name}</b> <span style={{ color: 'var(--ink-3)' }}>{x.cur || '?'}→{x.des || '?'}</span></li>)}</ol> : <None t="No top three yet" />}

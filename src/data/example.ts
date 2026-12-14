@@ -4,7 +4,7 @@ export const EXAMPLE_ORG = 'Fieldwork Learning Co.';
 /** Raw example (index-based links); normalize() converts it to the id-based Blueprint. */
 export const EXAMPLE: any = {
   meta: { org: 'Fieldwork Learning Co. (fictional)', period: 'FY2027' },
-  done: { values: true, beliefs: true, purpose: true, bhag: true, caps: true, brand: true, goals: true, critical: true, okrs: true, kpis: true },
+  done: { values: true, beliefs: true, purpose: true, bhag: true, customer: true, caps: true, brand: true, goals: true, critical: true, okrs: true, kpis: true },
   values: {
     stage: 3,
     moments: [
@@ -45,6 +45,19 @@ export const EXAMPLE: any = {
       { label: 'One-year milestone', year: '2027', value: '40,000 learners', note: 'Digital companion live' },
       { label: 'Current baseline', year: '2026', value: '18,000 learners', note: 'Singapore schools focus' }
     ]
+  },
+  customer: {
+    name: 'Priya Raman', role: 'Head of Talent Development',
+    segment: 'HR and L&D leaders at 300 to 2,000-person companies and schools in Singapore and South-east Asia, with a training budget and a mandate to show impact.',
+    context: 'Reports to the CHRO. Runs a lean team of three. Has 18 programmes a year to deliver and a leadership team that keeps asking what changed afterwards.',
+    goals: 'Show leadership that development changes behaviour on the job. Build managers fast enough to keep up with growth. Look like a strategic partner, not an events planner.',
+    pains: 'Workshops forgotten within a week. Vendors with generic decks. Budget questioned every year. No time to chase follow-up after programmes.',
+    motivations: { order: 'high', status: 'high', curiosity: 'high', idealism: 'high', tranquility: 'low', independence: 'low' },
+    whyMotivated: 'Order and Status: she needs a plan she can defend upwards. Curiosity: she reads the research and spots fluff. Idealism: she joined HR to grow people. Low Tranquillity: open to new formats if the case is clear. Low Independence: happy to lean on an expert partner.',
+    triggers: 'New financial-year budget. Engagement survey results land. A leadership offsite is announced. Rapid hiring of first-time managers.',
+    channels: 'LinkedIn. HR and L&D industry events. Referrals from HR peers. School leaders’ networks.',
+    quote: 'I don’t need another fun day out. I need people to come back and do something differently.',
+    notUs: 'Buyers who want the cheapest one-off team-bonding day with no follow-through.'
   },
   caps: { domains: [
     { name: 'People and Talent', cur: 3, des: 4, imp: 4, ev: 'Strong facilitators; thin bench of designers.', ovr: '' },

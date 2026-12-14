@@ -2,7 +2,7 @@
    multiple organisations or collaborative editing without reshaping. The same shape is
    exported/imported by both the single-file build and this React build. */
 
-export type BlockId = 'values' | 'beliefs' | 'purpose' | 'bhag' | 'caps' | 'brand' | 'goals' | 'critical' | 'okrs' | 'kpis';
+export type BlockId = 'values' | 'beliefs' | 'purpose' | 'bhag' | 'customer' | 'caps' | 'brand' | 'goals' | 'critical' | 'okrs' | 'kpis';
 export type LayerId = 'identity' | 'direction' | 'advantage' | 'execution';
 export type Mode = 'explore' | 'build';
 export type Priority = 'High' | 'Medium' | 'Low';
@@ -31,6 +31,9 @@ export interface CriticalNumber { name: string; unit: string; dir: Direction; ba
 export type KPISource = 'Business Health' | 'Capabilities' | 'Operations' | 'Sales & Marketing' | 'People' | 'Other';
 export interface KPI { id: string; name: string; source: KPISource | string; owner: string; f: string; dir: Direction; target: string; current: string; unit: string; ovr: '' | 'red' | 'amber' | 'green' }
 
+export type ReissLevel = 'high' | 'low';
+export interface CoreCustomer { name: string; role: string; segment: string; context: string; goals: string; pains: string; motivations: Record<string, ReissLevel>; whyMotivated: string; triggers: string; channels: string; quote: string; notUs: string }
+
 export interface Blueprint {
   v: 1;
   meta: { org: string; period: string; updated: string | null; fromExample: boolean };
@@ -39,6 +42,7 @@ export interface Blueprint {
   beliefs: { cards: Belief[] };
   purpose: { who: string; problem: string; contribution: string; impact: string; significance: string; s_contribution: string; s_people: string; s_transformation: string; statement: string; custom: boolean; checks: Record<string, boolean>; examples: string[] };
   bhag: { prompts: Record<'accomplished' | 'known' | 'serving' | 'impact' | 'evidence', string>; statement: string; metric: string; target: string; year: string; milestones: Milestone[] };
+  customer: CoreCustomer;
   caps: { domains: CapDomain[]; top: string[]; dev: Record<string, CapDev> };
   brand: { stage: number; customer: string; needs: string; frustrations: string; outcomes: string; differentiation: string; promises: Promise_[] };
   goals: { active: number; expanded: boolean; list: Goal[] };

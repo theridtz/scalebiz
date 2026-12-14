@@ -1,8 +1,8 @@
 # Business Building OS
 
-**Ten Building Blocks. One Aligned Business.**
+**Eleven Building Blocks. One Aligned Business.**
 
-An interactive business playbook and strategic planning dashboard: Core Values, Beliefs, Purpose, BHAG, Capabilities, Brand Promise, Annual Goals (Harada Method), Critical Number, Quarterly Priorities and KPIs, assembled into a one-page Business Blueprint with a live scoreboard.
+An interactive business playbook and strategic planning dashboard: Core Values, Beliefs, Purpose, BHAG, Core Customer, Capabilities, Brand Promise, Annual Goals (Harada Method), Critical Number, Quarterly Priorities and KPIs, assembled into a one-page Business Blueprint with a live scoreboard.
 
 React 19 + TypeScript (strict) + Vite. No runtime dependencies beyond React, no external APIs.
 

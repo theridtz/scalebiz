@@ -1,4 +1,4 @@
-import type { Action, Belief, Blueprint, CapDomain, CriticalNumber, Driver, Goal, Initiative, KPI, KeyResult, Moment, Objective, Promise_, ValueCardData } from '../types';
+import type { Action, Belief, Blueprint, CapDomain, CoreCustomer, CriticalNumber, Driver, Goal, Initiative, KPI, KeyResult, Moment, Objective, Promise_, ValueCardData } from '../types';
 import { CONTENT } from '../data/content';
 import { EXAMPLE } from '../data/example';
 
@@ -19,6 +19,7 @@ export const blankDomain = (name = ''): CapDomain => ({ id: uid(), name, cur: 0,
 export const blankCN = (): CriticalNumber => ({ name: '', unit: '', dir: 'up', baseline: '', current: '', amber: '', green: '', stretch: '', owner: '', why: '', link: '', period: '' });
 export const blankKPI = (name = '', source = 'Business Health'): KPI => ({ id: uid(), name, source, owner: '', f: 'Monthly', dir: 'up', target: '', current: '', unit: '', ovr: '' });
 export const KPI_SOURCES = ['Business Health', 'Sales & Marketing', 'Operations', 'People', 'Capabilities', 'Other'];
+export const blankCustomer = (): CoreCustomer => ({ name: '', role: '', segment: '', context: '', goals: '', pains: '', motivations: {}, whyMotivated: '', triggers: '', channels: '', quote: '', notUs: '' });
 export const MILESTONES = ['Long-term destination', 'Five-year milestone', 'Three-year milestone', 'One-year milestone', 'Current baseline'];
 
 export function blank(): Blueprint {
@@ -28,6 +29,7 @@ export function blank(): Blueprint {
     beliefs: { cards: [blankBelief(), blankBelief(), blankBelief()] },
     purpose: { who: '', problem: '', contribution: '', impact: '', significance: '', s_contribution: '', s_people: '', s_transformation: '', statement: '', custom: false, checks: {}, examples: ['', '', ''] },
     bhag: { prompts: { accomplished: '', known: '', serving: '', impact: '', evidence: '' }, statement: '', metric: '', target: '', year: '', milestones: MILESTONES.map(label => ({ label, year: '', value: '', note: '' })) },
+    customer: blankCustomer(),
     caps: { domains: (CONTENT.caps.domains || []).map(n => blankDomain(n)), top: [], dev: {} },
     brand: { stage: 1, customer: '', needs: '', frustrations: '', outcomes: '', differentiation: '', promises: [blankPromise()] },
     goals: { active: 0, expanded: false, list: [blankGoal()] },
@@ -45,9 +47,10 @@ export function normalize(input: Loose): Blueprint {
   const d = clone(input);
   const b = blank() as unknown as Loose;
   const out: Loose = { ...b, ...d };
-  for (const k of ['meta', 'values', 'beliefs', 'purpose', 'bhag', 'caps', 'brand', 'goals', 'okrs', 'ui', 'critical', 'kpis']) out[k] = { ...b[k], ...(d[k] || {}) };
+  for (const k of ['meta', 'values', 'beliefs', 'purpose', 'bhag', 'customer', 'caps', 'brand', 'goals', 'okrs', 'ui', 'critical', 'kpis']) out[k] = { ...b[k], ...(d[k] || {}) };
   out.critical.annual = { ...blankCN(), ...(out.critical.annual || {}) }; out.critical.quarter = { ...blankCN(), ...(out.critical.quarter || {}) };
   out.bhag.prompts = { ...b.bhag.prompts, ...(out.bhag.prompts || {}) };
+  out.customer.motivations = { ...(out.customer.motivations || {}) };
   out.done = d.done || {};
   const idify = (arr: Loose[] | undefined) => (arr || []).forEach(x => { if (x && typeof x === 'object' && !x.id) x.id = uid(); });
   idify(out.values.cards); idify(out.values.moments); idify(out.values.groups); idify(out.beliefs.cards);

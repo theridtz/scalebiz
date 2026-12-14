@@ -33,6 +33,19 @@ export function panelArt(id: string): string {
       g += `<text x="214" y="170" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2" fill="${W}.8)">10–15 YRS</text>`;
       break;
     }
+    case 'customer': {
+      /* An avatar silhouette with motivation cards fanned beside it, two of them marked high. Kept in the top half, clear of the panel title. */
+      g += `<circle cx="125" cy="128" r="40" fill="${W}.12)" stroke="${W}.75)" stroke-width="1.6"/>`;
+      g += `<path d="M58 262c8-54 34-84 67-84s59 30 67 84" fill="${W}.1)" stroke="${W}.75)" stroke-width="1.6" stroke-linejoin="round"/>`;
+      g += `<circle cx="125" cy="150" r="96" fill="none" stroke="${W}.22)" stroke-dasharray="2 6"/>`;
+      const cards: [number, number, number, boolean][] = [[290, 82, -8, false], [318, 150, 5, true], [286, 218, -4, true], [322, 286, 7, false]];
+      cards.forEach(([x, y, r, hi]) => {
+        g += `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 36}" y="${y - 26}" width="72" height="52" rx="5" fill="${hi ? W + '.85)' : W + '.1)'}" stroke="${W}.65)" stroke-width="1.3"/>`;
+        g += `<line x1="${x - 22}" x2="${x + 14}" y1="${y - 7}" y2="${y - 7}" stroke="${hi ? 'rgba(80,60,120,.8)' : W + '.55)'}" stroke-width="2.4" stroke-linecap="round"/>`;
+        g += `<line x1="${x - 22}" x2="${x + 2}" y1="${y + 6}" y2="${y + 6}" stroke="${hi ? 'rgba(80,60,120,.45)' : W + '.3)'}" stroke-width="2" stroke-linecap="round"/></g>`;
+      });
+      break;
+    }
     case 'caps': {
       const cx = 200, cy = 250, n = 8;
       const pt = (i: number, r: number) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [(cx + Math.cos(a) * r).toFixed(1), (cy + Math.sin(a) * r).toFixed(1)]; };

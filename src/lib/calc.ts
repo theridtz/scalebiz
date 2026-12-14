@@ -1,4 +1,5 @@
 import type { BlockId, Blueprint, CapDomain, CriticalNumber, Goal, KPI, KeyResult, Objective, Priority, RAG } from '../types';
+import { REISS } from '../data/framework';
 
 export const has = (s: unknown): boolean => String(s ?? '').trim().length > 0;
 export const num = (v: unknown): number | null => {
@@ -112,6 +113,7 @@ export function filled(id: BlockId, d: Blueprint): boolean {
     case 'beliefs': return d.beliefs.cards.some(c => has(c.believe));
     case 'purpose': return has(purposeStatement(d)) || (['who', 'problem', 'contribution', 'impact', 'significance'] as const).some(k => has(d.purpose[k]));
     case 'bhag': return has(d.bhag.statement) || Object.values(d.bhag.prompts).some(has);
+    case 'customer': return has(d.customer.name) || has(d.customer.role) || Object.keys(d.customer.motivations).length > 0;
     case 'caps': return d.caps.domains.some(x => x.cur || x.des);
     case 'brand': return d.brand.promises.some(p => has(p.title)) || has(d.brand.customer);
     case 'goals': return d.goals.list.some(g => has(g.title));
@@ -133,6 +135,7 @@ export function summary(id: BlockId, d: Blueprint): string {
     }
     case 'purpose': return purposeStatement(d);
     case 'bhag': return d.bhag.statement + (has(d.bhag.year) ? ` · ${d.bhag.year}` : '');
+    case 'customer': return [d.customer.name, d.customer.role].filter(has).join(', ') + (Object.values(d.customer.motivations).includes('high') ? ' · driven by ' + REISS.filter(r => d.customer.motivations[r.id] === 'high').map(r => r.name).join(', ') : '');
     case 'caps': return d.caps.top.map(t => d.caps.domains.find(x => x.id === t)?.name).filter(Boolean).join(' · ') || (d.caps.domains.some(x => x.cur) ? `${d.caps.domains.filter(x => x.cur).length} domains assessed` : '');
     case 'brand': return d.brand.promises.filter(p => has(p.title)).map(p => p.title).join(' · ');
     case 'goals': return d.goals.list.filter(g => has(g.title)).map(g => g.title).join(' · ');

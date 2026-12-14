@@ -26,7 +26,7 @@ function useInView<T extends HTMLElement>() {
 export function Hero() {
   const A = useActions();
   return <section className="hero" id="hero" aria-labelledby="heroTitle"><div className="wrap hero-grid">
-    <div><p className="eyebrow mono rise" style={{ '--d': '80ms' } as React.CSSProperties}>Ten Building Blocks. One Aligned Business.</p>
+    <div><p className="eyebrow mono rise" style={{ '--d': '80ms' } as React.CSSProperties}>Eleven Building Blocks. One Aligned Business.</p>
       <h1 id="heroTitle"><span className="l"><span className="rise" style={{ '--d': '160ms' } as React.CSSProperties}>Build with purpose.</span></span>
         <span className="l"><span className="rise" style={{ '--d': '260ms' } as React.CSSProperties}>Scale with <span className="serif">intent.</span></span></span></h1></div>
     <div className="hero-side">
@@ -40,7 +40,7 @@ export function Hero() {
 
 export function DashboardSection({ current }: { current: boolean }) {
   return <section className={`dash ${current ? 'p-current' : ''}`} id="dashboard" aria-labelledby="dashTitle"><div className="wrap">
-    <div className="dash-head rise" style={{ '--d': '600ms' } as React.CSSProperties}><h2 className="mono" id="dashTitle" style={{ margin: 0 }}>Business Building Dashboard · Four layers, ten blocks</h2><span className="hint">Move across the dashboard to open each block. Click to dive in.</span></div>
+    <div className="dash-head rise" style={{ '--d': '600ms' } as React.CSSProperties}><h2 className="mono" id="dashTitle" style={{ margin: 0 }}>Business Building Dashboard · Four layers, eleven blocks</h2><span className="hint">Move across the dashboard to open each block. Click to dive in.</span></div>
     <ConceptualDashboard />
     <Scoreboard />
     <div className="dash-foot"><span>Identity anchors Direction. Direction sets the Advantage you must build. Advantage is delivered through Execution.</span><span><kbd>←</kbd> <kbd>→</kbd> to move · <kbd>Enter</kbd> to open</span></div>
@@ -86,7 +86,7 @@ export function LayersExplainer() {
 export function BlocksSection({ current }: { current: boolean }) {
   const A = useActions(); const ref = useInView<HTMLElement>();
   return <section className={`sec blocks-intro ${current ? 'p-current' : ''}`} id="blocks" aria-labelledby="blocksTitle" ref={ref}><div className="wrap">
-    <div className="sec-head inview"><h2 id="blocksTitle">The ten<br />building blocks.</h2><p>Each block opens into five panels: Understand, Unpack and an Example in Explore Mode, plus a Build worksheet and your Deliverable in Build Mode.</p></div>
+    <div className="sec-head inview"><h2 id="blocksTitle">The eleven<br />building blocks.</h2><p>Each block opens into five panels: Understand, Unpack and an Example in Explore Mode, plus a Build worksheet and your Deliverable in Build Mode.</p></div>
     <div className="toolbar"><div className="left"><button className="btn btn-sm btn-ghost" onClick={A.expandAll}><Icon name="expand" />Expand all</button><button className="btn btn-sm btn-ghost" onClick={A.collapseAll}><Icon name="collapse" />Collapse all</button></div>
       <div className="left"><button className="btn btn-sm btn-ghost" onClick={A.presentStart}><Icon name="play" />Presentation Mode</button></div></div>
     <div id="blocksList">{LAYERS.map(L => <div key={L.id}>
@@ -96,7 +96,7 @@ export function BlocksSection({ current }: { current: boolean }) {
 }
 
 const RHYTHM: [string, string, string, string[], number][] = [
-  ['Annually', 'Strategic Alignment', 'Review core values, beliefs, purpose, BHAG and annual goals.', ['--id', '--id', '--id', '--dir', '--exe'], 1],
+  ['Annually', 'Strategic Alignment', 'Review core values, beliefs, purpose, BHAG, core customer and annual goals.', ['--id', '--id', '--id', '--dir', '--dir', '--exe'], 1],
   ['Quarterly', 'Strategic Priorities', 'Review capability gaps, reset the quarterly Critical Number and set three to five priorities.', ['--adv', '--exe', '--exe'], 4],
   ['Monthly', 'Business Performance', 'Review capability development and the full KPI scoreboard, including brand promise KPIs.', ['--adv', '--exe'], 12],
   ['Weekly', 'Execution & Accountability', 'Read the scoreboard: Critical Number, weekly KPIs, priority status, blockers and next actions.', ['--exe'], 52],
@@ -120,7 +120,7 @@ export function ExportControls() {
   return <section className="sec" id="export" aria-labelledby="exportTitle" ref={ref}><div className="wrap">
     <div className="sec-head inview"><h2 id="exportTitle">Export &amp; next actions.</h2><p>Print any deliverable as a PDF, back up your work, or pick up where you left off on this browser.</p></div>
     <div className="exp-grid">
-      <div className="exp-card"><h3>Your eleven deliverables</h3><p>Each prints on its own page. The consolidated blueprint prints as a single A3 landscape sheet.</p>
+      <div className="exp-card"><h3>Your twelve deliverables</h3><p>Each prints on its own page. The consolidated blueprint prints as a single A3 landscape sheet.</p>
         <ol className="dlist">{items.map(([id, label]) => { const st = id === 'blueprint' ? (BLOCKS.every(b => s.done[b.id]) ? 'done' : BLOCKS.some(b => filled(b.id, s)) ? 'prog' : 'none') : statusOf(id, s);
           return <li key={id}><span>{label}</span><StatusPill st={st} /><button aria-label={`Print ${label}`} onClick={() => A.print(id === 'blueprint' ? { kind: 'blueprint' } : { kind: 'block', id })}><Icon name="print" /> Print / PDF</button></li>; })}</ol>
         <div className="btn-row" style={{ marginTop: 16 }}><button className="btn btn-sm btn-ghost" onClick={() => A.print({ kind: 'worksheets' })}><Icon name="print" />Print all worksheets</button></div></div>

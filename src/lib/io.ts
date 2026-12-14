@@ -51,6 +51,7 @@ export const agendaMarkdown = (org: string) => `# ${org || 'Our organisation'}: 
 - Revisit core values: still true? Any behaviours to add or retire?
 - Re-read belief manifesto and purpose statement
 - BHAG check: are milestones on track? Update the ambition map
+- Core customer check: still the right avatar? Any motivation cards to re-sort?
 - Set up to three annual goals and rebuild Harada maps
 
 ## Quarterly · Strategic Priorities (2–3 hours)

@@ -50,7 +50,7 @@ export const CONTENT: Record<BlockId, BlockContent> = {
     understand: `<p>A <strong>Big Hairy Audacious Goal</strong> is a 10–15 year destination so ambitious that reaching it would require the organisation to fundamentally change how it works.</p><p>A good BHAG is clear, measurable and slightly uncomfortable. It is not a forecast. It is a commitment that makes today’s priorities obvious once you work backwards from it.</p>`,
     compare: [['Forecast', 'Grow revenue 10% a year.'], ['BHAG', 'Empower one million unique learners across Asia by 2037.']],
     connects: 'The BHAG sets the size of the Capabilities gap and sets direction for every Annual Goal.',
-    links: ['caps', 'goals'],
+    links: ['customer', 'caps', 'goals'],
     unpack: [
       ['Future destination', 'Where will we be?', 'A picture of the organisation at extraordinary success.'],
       ['Scale of ambition', 'How big is big?', 'Roughly 10× today, not 10% more.'],
@@ -60,7 +60,27 @@ export const CONTENT: Record<BlockId, BlockContent> = {
       ['Measure of success', 'How will we know?', 'One metric everyone can track.'],
       ['Target date', 'By when?', 'A specific year, 10–15 years out.']
     ],
-    notes: { intent: 'Commit to one measurable long-range destination and a believable path to it.', duration: '60 minutes', how: ['Future Back visualisation: it is the target year, what happened? (10 min).', 'Groups answer the five prompts (15 min).', 'Converge on one BHAG and one metric (15 min).', 'Work backwards: 5-, 3- and 1-year milestones from today’s baseline (20 min).'], questions: ['Does this BHAG excite people and scare them a little?', 'What would have to be true at the 5-year mark?', 'Is the metric something we can actually count?'], pitfalls: ['A BHAG that is just a revenue target.', 'Vague destinations with no metric.', 'Milestones that jump unrealistically in the final years.'], expected: 'Ambition Map: BHAG, target date, metric and milestone roadmap.' }
+    notes: { intent: 'Commit to one measurable long-range destination and a believable path to it.', duration: '75 minutes', how: ['BHAG Card Game, round 1 (Question cards): teams draw cards that ask about the future (what we accomplished, what we are known for, who we serve, what changed) and answer each in one line (20 min).', 'Round 2 (Disruption cards): each team draws a disruption, such as a new competitor, a budget freeze or AI doing half the work, and tests whether its emerging BHAG survives it, then adjusts (15 min).', 'Round 3: teams play their strongest answers to write one BHAG with a metric and a target year, and pitch it in 60 seconds (15 min).', 'Converge on one BHAG, then work backwards to 5-, 3- and 1-year milestones from today’s baseline (25 min).'], questions: ['Does this BHAG excite people and scare them a little?', 'What would have to be true at the 5-year mark?', 'Is the metric something we can actually count?'], pitfalls: ['A BHAG that is just a revenue target.', 'Vague destinations with no metric.', 'Milestones that jump unrealistically in the final years.'], expected: 'Ambition Map: BHAG, target date, metric and milestone roadmap.' }
+  },
+  customer: {
+    understand: `<p>Your <strong>core customer</strong> is the specific person you are built to serve better than anyone, not everyone who could buy from you. Naming them sharpens every other choice: what you promise, which capabilities matter and what you say no to.</p><p>An <strong>avatar</strong> turns a market segment into a person you can picture: their role, situation, goals, pains and buying triggers. The motivation layer uses Steven Reiss’s <strong>16 basic desires</strong>. People buy what satisfies their strongest desires, so knowing which desires run high and low for your customer tells you how to design, price and talk.</p>`,
+    compare: [['Target market', 'Mid-size companies in Asia.'], ['Core customer', 'Priya, Head of Talent at a 600-person firm, who has to prove training changes behaviour.']],
+    connects: 'The Core Customer tells the BHAG who it is for, gives Brand Promises someone to keep them to, and points Capabilities at what that customer values most.',
+    links: ['bhag', 'brand', 'caps'],
+    unpack: [
+      ['Who they are', 'Role and situation?', 'A name, a role, an organisation, a context.'],
+      ['Goals', 'What progress do they want?', 'The outcome they are hired or measured on.'],
+      ['Pains', 'What gets in the way?', 'Frustrations, risks and costs they live with today.'],
+      ['Motivations', 'What drives them?', 'Their high and low Reiss desires.'],
+      ['Buying triggers', 'When do they act?', 'The moments that turn interest into a purchase.'],
+      ['Where to find them', 'Where do they gather?', 'Channels, events and the people they trust.'],
+      ['Not our customer', 'Who do we say no to?', 'The buyer we deliberately do not chase.']
+    ],
+    notes: { intent: 'Agree on one core customer and build an avatar that explains what they want and why they buy.', duration: '75 minutes',
+      how: ['Warm-up: each person describes the best customer they have ever served in three words (5 min).', 'Groups draft the avatar basics: name, role, situation, goals, pains (15 min).', 'Reiss Motivation Cards: deal the 16 desire cards. Groups sort them into High, Neutral and Low for their customer, then keep only the top three to five Highs and two Lows (20 min).', 'Evidence round: for each High card, name one real customer moment that proves it (10 min).', 'Complete the avatar: buying triggers, where to find them, a quote in their words, and who is not our customer (15 min).', 'Gallery walk and converge on one shared avatar (10 min).'],
+      questions: ['Which motivation card did your group argue about most, and why?', 'What would this customer never pay for?', 'Which of our current customers is the closest match? Which is furthest?'],
+      pitfalls: ['Describing a market, not a person.', 'Picking every motivation card as High.', 'Avatars built on opinion with no real customer evidence.'],
+      expected: 'Core Customer Avatar: profile, goals, pains, top Reiss motivations, buying triggers, channels and who is not our customer.' }
   },
   caps: {
     understand: `<p>Ambitious goals require matching organisational capabilities. A capability is the combination of <strong>people, skills, systems, processes, technology and resources</strong> that lets you perform well, repeatedly.</p><p>Most organisations over-invest in strategy and under-invest in capability. This audit shows where you are today, where the ambition needs you to be, and which gaps matter most.</p>`,
@@ -79,7 +99,7 @@ export const CONTENT: Record<BlockId, BlockContent> = {
     understand: `<p>A marketing slogan describes how you want to be seen. An <strong>operational brand promise</strong> describes what customers can count on, every time, and is backed by how you work.</p><p>A real brand promise is <strong>relevant</strong> to the customer, <strong>distinctive</strong> from competitors, <strong>deliverable</strong> by your capabilities and <strong>measurable</strong> with a KPI.</p>`,
     compare: [['Slogan', '“Learning reimagined.”'], ['Brand promise', '80% of participants apply their learning within 30 days.']],
     connects: 'Each promise needs a supporting Capability, and its KPI can become an Annual Goal or OKR.',
-    links: ['caps', 'goals', 'kpis'],
+    links: ['customer', 'caps', 'goals', 'kpis'],
     unpack: [
       ['Core customer', 'Who exactly?', 'The customer you are built to delight.'], ['Customer needs', 'What do they need?', 'The jobs they hire you to do.'],
       ['Frustrations', 'What annoys them?', 'What they hate about the alternatives.'], ['Desired outcomes', 'What does success look like?', 'In their words, not yours.'],

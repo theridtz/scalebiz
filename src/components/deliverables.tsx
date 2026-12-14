@@ -1,3 +1,4 @@
+import { REISS } from '../data/framework';
 import type { BlockId, Blueprint, CapDomain, CriticalNumber, KPI, Promise_ } from '../types';
 import { allActions, allKPIs, barW, capGap, capPrio, capScore, cnScale, cnStatus, countActs, findAction, fmtPct, gapHeat, has, kpiCounts, kpiStatus, krProgress, linkLabel, num, objProgress, purposeStatement, RAG_LABEL } from '../lib/calc';
 import { Empty, KRBadge } from './ui';
@@ -74,6 +75,23 @@ function AmbitionMap({ d }: { d: Blueprint }) {
     <div className="road">{ms.length ? ms.map((m, i) => <div key={i}><span className="y">{m.year || '—'}</span><span><b style={{ fontWeight: 600 }}>{m.label}</b><br /><span style={{ color: 'var(--ink-3)', fontSize: 13 }}>{m.note}</span></span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5 }}><span className="v">{m.value}</span>{vals[i] != null && max > 0 && <span className="bar"><i style={{ width: `${vals[i]! / max * 100}%` }} /></span>}</span></div>)
       : <div><span /><span style={{ color: 'var(--ink-4)' }}>Add milestones to see the roadmap</span><span /></div>}</div></div>;
+}
+export function CustomerAvatar({ d, compact }: { d: Blueprint; compact?: boolean }) {
+  const c = d.customer, highs = REISS.filter(r => c.motivations[r.id] === 'high'), lows = REISS.filter(r => c.motivations[r.id] === 'low');
+  if (!has(c.name) && !has(c.role) && !highs.length) return <Empty t="Your Core Customer Avatar will appear here" s="Name the person, then sort the motivation cards." />;
+  const initials = (c.name || c.role || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const rows: [string, string][] = [['Goals', c.goals], ['Pains', c.pains], ['Buying triggers', c.triggers], ['Where to find them', c.channels]];
+  return <div className={`avatar ${compact ? 'compact' : ''}`}>
+    <div className="av-id"><span className="av-face" aria-hidden="true">{initials}</span><div><span className="mono" style={{ color: 'var(--c)', fontSize: 10 }}>Core customer</span>
+      <h4>{c.name || 'Unnamed'}</h4><p className="av-role">{c.role}</p></div></div>
+    {has(c.segment) && <p className="av-seg">{c.segment}</p>}
+    {has(c.quote) && <blockquote className="av-q">“{c.quote.replace(/^[“"]|[”"]$/g, '')}”</blockquote>}
+    <div className="av-mot"><div><span className="sub-lbl">Runs high</span><div className="chips">{highs.length ? highs.map(r => <span key={r.id} className="mchip hi" title={r.high}>{r.name}</span>) : <span className="help">None chosen</span>}</div></div>
+      <div><span className="sub-lbl">Runs low</span><div className="chips">{lows.length ? lows.map(r => <span key={r.id} className="mchip lo" title={r.low}>{r.name}</span>) : <span className="help">None chosen</span>}</div></div></div>
+    {!compact && highs.length > 0 && <ul className="av-impl">{[...highs, ...lows].map(r => <li key={r.id}><b>{r.name} {c.motivations[r.id] === 'high' ? '↑' : '↓'}</b> {c.motivations[r.id] === 'high' ? r.high : r.low}</li>)}</ul>}
+    {!compact && <div className="av-grid">{rows.filter(([, v]) => has(v)).map(([k, v]) => <div key={k}><span className="sub-lbl">{k}</span><p>{v}</p></div>)}</div>}
+    {!compact && has(c.notUs) && <p className="av-not"><b>Not our customer:</b> {c.notUs}</p>}
+  </div>;
 }
 function CapabilityRoadmap({ d }: { d: Blueprint }) {
   const tops = d.caps.top.map(id => d.caps.domains.find(x => x.id === id)).filter((x): x is CapDomain => !!x);
@@ -189,6 +207,6 @@ export function KPIScoreboard({ d, compact }: { d: Blueprint; compact?: boolean 
 }
 
 export const DELIVERABLES: Record<BlockId, (p: { d: Blueprint }) => React.ReactElement> = {
-  values: CultureCode, beliefs: BeliefManifesto, purpose: NorthStar, bhag: AmbitionMap,
+  values: CultureCode, beliefs: BeliefManifesto, purpose: NorthStar, bhag: AmbitionMap, customer: CustomerAvatar,
   caps: CapabilityRoadmap, brand: BrandScorecard, goals: GoalBlueprint, critical: CriticalNumberDeliverable, okrs: PrioritiesScoreboard, kpis: KPIScoreboard
 };

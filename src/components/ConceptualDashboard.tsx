@@ -56,7 +56,7 @@ export function ConceptualDashboard() {
     if (!canHover() && i !== activeI) { setActiveI(i); return; } // touch: first tap opens, second navigates
     openBlock(BLOCKS[i].id, { panel: mode === 'build' ? 'build' : undefined });
   };
-  return <div className="acc rise" id="acc" style={{ '--d': '680ms' } as React.CSSProperties} role="group" aria-label="Ten building blocks"
+  return <div className="acc rise" id="acc" style={{ '--d': '680ms' } as React.CSSProperties} role="group" aria-label="Eleven building blocks"
     onPointerDown={() => { ptr.current = true; setTimeout(() => (ptr.current = false), 400); }} onPointerLeave={() => clearTimeout(hoverT.current)}
     data-instant={instant || undefined}>
     {LAYERS.map((L, li) => <FragmentLayer key={L.id} last={li === LAYERS.length - 1}>
